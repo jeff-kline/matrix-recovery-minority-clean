@@ -136,4 +136,25 @@ theorem det_growth {s t : ℕ} (T : ℕ) (a : ℝ) (ha : 0 ≤ a)
       exact (mul_le_mul_of_nonneg_right hdet (by linarith)).trans h3
   exact (key T le_rfl).2
 
+theorem det_le_pow_of_eigenvalues_le {s : ℕ} (G : Matrix (Fin s) (Fin s) ℝ)
+    (hG : G.PosSemidef) (U : ℝ) (hU : ∀ i, hG.isHermitian.eigenvalues i ≤ U) :
+    G.det ≤ U^s := by
+  have h : G.det = ∏ i, hG.isHermitian.eigenvalues i := by
+    simpa using hG.isHermitian.det_eq_prod_eigenvalues
+  rw [h]
+  refine (prod_le_prod (fun i _ => hG.eigenvalues_nonneg i) (fun i _ => hU i)).trans ?_
+  rw [prod_const, card_univ, Fintype.card_fin]
+
+theorem stopping_time {s t : ℕ} (T : ℕ) (a U : ℝ) (ha : 0 ≤ a)
+    (G : ℕ → Matrix (Fin s) (Fin s) ℝ) (B : ℕ → Matrix (Fin t) (Fin s) ℝ)
+    (v : ℕ → Fin s → ℝ)
+    (h0 : G 0 = 1) (hstep : ∀ n < T, G (n+1) = G n + (B n)ᵀ * B n)
+    (hq : ∀ n < T, 0 < v n ⬝ᵥ (G n *ᵥ v n) ∧ v n ⬝ᵥ (G n *ᵥ v n) ≤ 2)
+    (hgain : ∀ n < T, 2 * a ≤ ∑ j, ((B n *ᵥ v n) j)^2)
+    (hPSD : (G T).PosSemidef) (hU : ∀ i, hPSD.isHermitian.eigenvalues i ≤ U)
+    (hcap : U^s < (1 + a)^T) : False := by
+  have h1 := det_growth T a ha G B v h0 hstep hq hgain
+  have h2 := det_le_pow_of_eigenvalues_le (G T) hPSD U hU
+  exact absurd (h1.trans h2) (not_le.mpr hcap)
+
 end MinorityClean

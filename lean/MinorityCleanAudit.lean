@@ -24,3 +24,5 @@ import MinorityClean
 #print axioms MinorityClean.det_growth
 #print axioms MinorityClean.surplus_column_exists
 #print axioms MinorityClean.surplus_detection_residuals
+#print axioms MinorityClean.det_le_pow_of_eigenvalues_le
+#print axioms MinorityClean.stopping_time
