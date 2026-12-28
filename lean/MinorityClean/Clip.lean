@@ -12,7 +12,7 @@ namespace MinorityClean
 
 def clipBreakpoints : Prop :=
   ∀ {ι : Type} [Fintype ι] (E Δ : ι → ℝ) (K : ℝ), 0 ≤ K →
-  (∀ j, (∑ i, clip |E j| (E i)*Δ i) ≤ |E j|*K) →
+  (∀ j, (∑ i, clip |E j| (E i)*Δ i) ≤ |E j| * K) →
   ∀ τ : ℝ, 0 ≤ τ → (∑ i, clip τ (E i)*Δ i) ≤ τ*K
 
 def clipProjectionTarget : Prop :=
@@ -20,7 +20,7 @@ def clipProjectionTarget : Prop :=
   (∑ i, (Δ i)^2) = (Fintype.card ι:ℝ)*A^2 →
   (∀ j, ∃ G : ι → ℝ,
     (∑ i, clip |E j| (E i)*Δ i) = (∑ i, G i * Δ i) ∧
-    (∑ i, (G i)^2) ≤ (Fintype.card ι:ℝ)*(|E j|*K)^2) →
+    (∑ i, (G i)^2) ≤ (Fintype.card ι:ℝ)*(|E j| * K)^2) →
   ∀ τ : ℝ, 0 ≤ τ → (∑ i, clip τ (E i)*Δ i) ≤ (Fintype.card ι:ℝ)*(τ*K)*A
 
 theorem clip_breakpoints : clipBreakpoints := by
