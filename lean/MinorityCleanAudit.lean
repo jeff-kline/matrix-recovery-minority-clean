@@ -19,3 +19,5 @@ import MinorityClean
 #print axioms MinorityClean.bessel
 #print axioms MinorityClean.surplus_witness_mass
 #print axioms MinorityClean.witness_leverage
+#print axioms MinorityClean.surplus_column_exists
+#print axioms MinorityClean.surplus_detection_residuals
