@@ -54,22 +54,22 @@ theorem scoring_count : scoringTarget := by
     obtain ⟨c0, c1, r0, _⟩ := hbnd l i
     by_cases hm : i ∈ missed
     · obtain ⟨hc, hr⟩ := hmiss l i hm
-      rw [if_pos hm, hc, hr]
+      rw [ite_eq_left hm, hc, hr]
       linarith
-    rw [if_neg hm]
+    rw [ite_eq_right hm]
     by_cases ho : i ∈ outside
-    · rw [if_pos ho]
+    · rw [ite_eq_left ho]
       linarith
     by_cases hl : e i ≤ lo l
     · have hr := hlow l i ho hl
       linarith
     by_cases hh : hi l ≤ e i
     · by_cases hc : 0 < chosen l i
-      · rw [if_pos (hlarge l i ho hh hc)]
+      · rw [ite_eq_left (hlarge l i ho hh hc)]
         linarith
       · linarith [not_lt.mp hc]
     have hb : intermediate e (lo l) (hi l) i := ⟨not_le.mp hl, not_le.mp hh⟩
-    rw [if_pos hb]
+    rw [ite_eq_left hb]
     linarith
   have hsum := sum_le_sum (s := univ) fun l _ => sum_le_sum (s := univ) fun i _ => hpt l i
   simp only [sum_add_distrib] at hsum
