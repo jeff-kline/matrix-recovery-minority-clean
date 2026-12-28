@@ -62,3 +62,9 @@ import MinorityClean
 #print axioms MinorityClean.initialization
 #print axioms MinorityClean.prior
 #print axioms MinorityClean.score_slice
+#print axioms MinorityClean.detector_stops
+#print axioms MinorityClean.absolute_fit
+#print axioms MinorityClean.comparison
+#print axioms MinorityClean.frequency
+#print axioms MinorityClean.difference_law
+#print axioms MinorityClean.selection
