@@ -37,3 +37,10 @@ import MinorityClean
 #print axioms MinorityClean.tail_count
 #print axioms MinorityClean.final_risk
 #print axioms MinorityClean.product_risk
+#print axioms MinorityClean.bessel_fintype_real
+#print axioms MinorityClean.bessel_fintype
+#print axioms MinorityClean.basisWord_orthonormal
+#print axioms MinorityClean.sum_basisWord_wordProd
+#print axioms MinorityClean.sum_basisWord_directional
+#print axioms MinorityClean.ambient_projection
+#print axioms MinorityClean.assembled_surplus_ambient
