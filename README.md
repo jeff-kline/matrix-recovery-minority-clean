@@ -83,6 +83,8 @@ Some Lean statements are in the finite form that the proofs use rather than in t
 
 Jeffery Kline, *Random low-rank matrices can be recovered when most entries are wrong*, version 1.0.0, 2026, [doi:10.5281/zenodo.25705304](https://doi.org/10.5281/zenodo.25705304). All versions: [doi:10.5281/zenodo.25705303](https://doi.org/10.5281/zenodo.25705303). See the [citation metadata](CITATION.cff) and [correction policy](CORRECTIONS.md).
 
+The paper is also deposited on Hexagon as [hexagon:2612.09990](https://hexagonmath.org/abs/2612.09990) under CC BY 4.0. Hexagon does not assign DOIs, so please cite the version DOI.
+
 ## License
 
-The original paper, source and documentation are distributed under the [GNU General Public License, version 3 only](LICENSE).
+The original paper, source and documentation are distributed under the [GNU General Public License, version 3 only](LICENSE). The paper itself (`paper/main.tex` and `paper/main.pdf`) is also available under CC BY 4.0.
