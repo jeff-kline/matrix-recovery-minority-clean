@@ -33,7 +33,7 @@ lemma envelope_le_step (x : ℝ) (hx : x ≤ -1 ∨ x = 0 ∨ 1 ≤ x) :
     rw [neg_sq] at hb
     have e : primitive (x+1) - primitive x = 4/((-x)*((-x)+1)) := by
       unfold primitive
-      rw [if_pos h1, if_pos h2]
+      simp only [h1, h2, ↓reduceIte]
       have a1 : -x ≠ 0 := by linarith
       have a2 : -x + 1 ≠ 0 := by linarith
       have a3 : 1 - x ≠ 0 := by linarith
@@ -53,7 +53,7 @@ lemma envelope_le_step (x : ℝ) (hx : x ≤ -1 ∨ x = 0 ∨ 1 ≤ x) :
     have h2 : ¬ x ≤ 0 := by linarith
     have e : primitive (x+1) - primitive x = 4/(x*(x+1)) := by
       unfold primitive
-      rw [if_neg h1, if_neg h2]
+      simp only [h1, h2, ↓reduceIte]
       have a1 : x ≠ 0 := by linarith
       have a2 : x + 1 ≠ 0 := by linarith
       field_simp
@@ -72,7 +72,7 @@ lemma primitive_le (x : ℝ) : primitive x ≤ 9 := by
 
 lemma primitive_nonneg_of_nonpos (x : ℝ) (hx : x ≤ 0) : 0 ≤ primitive x := by
   unfold primitive
-  rw [if_pos hx]
+  simp only [hx, ↓reduceIte]
   exact div_nonneg (by norm_num) (by linarith)
 
 lemma sum_envelope_le (n h : ℕ) :
