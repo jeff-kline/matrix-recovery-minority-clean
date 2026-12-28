@@ -19,6 +19,9 @@ import MinorityClean
 #print axioms MinorityClean.bessel
 #print axioms MinorityClean.surplus_witness_mass
 #print axioms MinorityClean.witness_leverage
+#print axioms MinorityClean.huber_step
+#print axioms MinorityClean.det_update
+#print axioms MinorityClean.det_growth
 #print axioms MinorityClean.surplus_column_exists
 #print axioms MinorityClean.surplus_detection_residuals
 #print axioms MinorityClean.word_prod_sum
@@ -27,3 +30,5 @@ import MinorityClean
 #print axioms MinorityClean.norm_sq_sum_le_of_unit_fintype
 #print axioms MinorityClean.colTest_le_raw
 #print axioms MinorityClean.surplus_detection_raw
+#print axioms MinorityClean.det_le_pow_of_eigenvalues_le
+#print axioms MinorityClean.stopping_time
