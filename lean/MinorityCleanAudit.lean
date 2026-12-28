@@ -53,3 +53,5 @@ import MinorityClean
 #print axioms MinorityClean.graph_expansion
 #print axioms MinorityClean.graph_tail
 #print axioms MinorityClean.detector_stops
+#print axioms MinorityClean.absolute_fit
+#print axioms MinorityClean.comparison
