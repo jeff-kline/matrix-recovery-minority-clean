@@ -66,7 +66,6 @@ theorem word_deriv_sum {a d : ℕ} (u t : Fin d → ℝ) (k : Fin d) :
   unfold wordDeriv
   simp only [mul_sum]
   rw [sum_comm]
-  simp only [← mul_sum univ _ (wordProd _ u)]
   rw [sum_congr rfl fun b _ => hb b, sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul,
     mul_assoc]
 
