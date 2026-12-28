@@ -22,3 +22,4 @@ public import MinorityClean.Assembly
 public import MinorityClean.Tail
 public import MinorityClean.Ambient
 public import MinorityClean.Graph
+public import MinorityClean.Stop
