@@ -1,0 +1,85 @@
+% Notation macros used below
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\T}{\mathsf T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\J}{\mathbf J}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\avg}{\mathbb E}
+\newcommand{\B}{\mathbb B}
+
+% Conventions of the manuscript
+\noindent\textbf{Conventions.}
+Matrices are $N$ by $N$ unless indicated. Write $\J$ for the all-ones
+matrix and $\circ$ for entrywise multiplication. Root mean square error
+is Frobenius error divided by $N$. The subscript $p$ on a big-$O$ bound
+denotes dependence of the constant on a fixed clean fraction.
+High probability means probability tending to one as $N\to\infty$.
+The algorithms use real arithmetic with the stated rank and
+model parameters supplied. We work with the hidden clean mask
+through its promised properties only. Spectral calculations and convex
+fits are understood in the computational model stated in each result.
+We make no claim about bit complexity. The fixed-rank model starts
+in Section~\ref{fixedstart} and uses a different normalization.
+
+% Model (Section 1)
+
+Let $X,Y$ be independent $N$ by $r$ standard Gaussian matrices and
+$M=XY^\T/\sqrt r$, so each entry has variance one.
+Assume $\log^4 N\le r\le N$, $0<D\le N$ and fix $0<p<1$.
+On a mask $G$ of independent Bernoulli entries of probability $q=D/N$,
+we observe $z_{ij}=M_{ij}+E_{ij}+w_{ij}$. The gross offset array $E$
+is fixed before the factors, sample and algorithmic randomness, with
+at least $pN$ zeros in each row. The perturbation $w$ can depend on
+everything and satisfies $|w_{ij}|\le\eps$ where a known bound
+$\eps=o(1)$ is given. Write $\mathcal R=\norm{\widehat M-M}_F/N$.
+Consistency means $\mathcal R\to0$ in probability, uniformly in the
+allowed fixed offsets and simultaneously in $w$.
+The success event may depend on $E$.
+
+% Section 2: Theorem 3
+\section{Recovering every offset from a known set}
+Return to the Gaussian product $M=XY^\T/\sqrt r$ with independent
+standard normal entries in both factors. A restriction on the possible
+values of the offsets can replace the clean quota entirely.
+
+\begin{thm}[Decoding a known set of offsets]\label{discrete}
+Let $r\ge\log^4 N$ and $r^2\log^2 N=o(\min(D,D^3/N))$.
+On a Bernoulli mask of density $D/N$ the offsets may depend on the
+mask independently of the factors. Suppose they lie in a known fixed
+finite set or a fixed finite union of translates of a common lattice
+in $\R$. For $\eps\le c/r$ with $c>0$ sufficiently small depending
+on the set, a polynomial time procedure recovers every observed offset
+exactly with probability tending to one, uniformly over adaptive
+perturbations bounded by $\eps$. With full observations the resulting
+maximum entry error is at most $\eps$. At $\eps=0$ even the unobserved
+entries can be recovered exactly with high probability.
+\end{thm}
+
+% Section 4: Theorem 5
+\section{Continuous offsets with several strong modes}
+A different mechanism works for an unknown array of continuously
+varying offsets. Here we need a random clean mask. All entries are read.
+Write $H$ for an independent Bernoulli clean mask of fixed density
+$p\in(0,1)$ and $q=1-p$. Products denoted by $\circ$ are entrywise.
+
+\begin{thm}\label{modes}
+Suppose $\log^4 N\le r=o(\sqrt{N/\log N})$ in the Gaussian model.
+Let $A$ be any fixed rank $k=o(\sqrt r)$ matrix with
+$a\le |A_{ij}|\le L$ and $\sigma_k(A)\ge aN/\sqrt{k}$ for fixed
+$0<a<L$. Given
+\[
+ Z=M+(\J-H)\circ A+w,\qquad |w_{ij}|\le\eps\le c/r,
+\]
+where $\J$ is all ones, a procedure knowing $k,r,p,a$ identifies $H$
+exactly with high probability for small enough $c$. After $s$ further
+rank truncations its root mean squared error is at most
+$C(2^{-s}+\eps)$, simultaneously for all allowed perturbations.
+At zero perturbation nuclear norm completion gives exact recovery.
+\end{thm}

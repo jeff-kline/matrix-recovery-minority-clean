@@ -1,0 +1,75 @@
+% Notation macros used below
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\T}{\mathsf T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\J}{\mathbf J}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\avg}{\mathbb E}
+\newcommand{\B}{\mathbb B}
+
+% Conventions of the manuscript
+\noindent\textbf{Conventions.}
+Matrices are $N$ by $N$ unless indicated. Write $\J$ for the all-ones
+matrix and $\circ$ for entrywise multiplication. Root mean square error
+is Frobenius error divided by $N$. The subscript $p$ on a big-$O$ bound
+denotes dependence of the constant on a fixed clean fraction.
+High probability means probability tending to one as $N\to\infty$.
+The algorithms use real arithmetic with the stated rank and
+model parameters supplied. We work with the hidden clean mask
+through its promised properties only. Spectral calculations and convex
+fits are understood in the computational model stated in each result.
+We make no claim about bit complexity. The fixed-rank model starts
+in Section~\ref{fixedstart} and uses a different normalization.
+
+% Model (Section 1 of the manuscript)
+
+Let $X,Y$ be independent $N$ by $r$ standard Gaussian matrices and
+$M=XY^\T/\sqrt r$, so each entry has variance one.
+Assume $\log^4 N\le r\le N$, $0<D\le N$ and fix $0<p<1$.
+On a mask $G$ of independent Bernoulli entries of probability $q=D/N$,
+we observe $z_{ij}=M_{ij}+E_{ij}+w_{ij}$. The gross offset array $E$
+is fixed before the factors, sample and algorithmic randomness, with
+at least $pN$ zeros in each row. The perturbation $w$ can depend on
+everything and satisfies $|w_{ij}|\le\eps$ where a known bound
+$\eps=o(1)$ is given. Write $\mathcal R=\norm{\widehat M-M}_F/N$.
+Consistency means $\mathcal R\to0$ in probability, uniformly in the
+allowed fixed offsets and simultaneously in $w$.
+The success event may depend on $E$.
+
+% Theorem 4 (Section 3)
+\begin{thm}[Local stability at growing rank]\label{stable}
+Fix $0<p<1$ and $B<\infty$. There exist $c,C>0$ depending on $p$
+such that the following holds for $\log^4 N\le r\le N^c$.
+Observe $Z=M+E+w$ with $M=XY^\T/\sqrt r$ as in Section~\ref{growing}.
+The array $|E_{ij}|\le B$ is fixed independently of $X,Y$.
+Its zeros contain a hidden binary mask $H$ with minimum row and column
+degrees at least $pN$ and
+$\norm{H-\rho\J}_{\op}=o(N/r)$ for some $\rho\in[0,1]$.
+In particular a Bernoulli clean mask of any fixed density greater
+than $p$ suffices with high probability, and $E$ may depend on that mask.
+
+For known $0\le\eps\le r^{-C}$ and tolerance $0<\eta<1$ a polynomial
+time procedure in the real arithmetic model, using spectral decompositions,
+elementary functions and convex programs, achieves
+\[
+        \norm{\widehat M-M}_F/N\le C_p(\eps+\eta)
+\]
+with high probability simultaneously for all $|w_{ij}|\le\eps$.
+Here the constant depends on $p$ and the number of refinement rounds
+is $O(1+\log(1/\eta))$. Take $\eta=\eps$ when $\eps>0$
+to obtain a linear error bound.
+\end{thm}
+
+
+There is no lower bound on nonzero offsets and no assumption about their
+signs or singular values. The guarantee at zero noise gives arbitrary
+precision. The restriction on $\eps$ concerns the radius of stability.
+Only the row quota is needed for initialization. The later use of
+clean entries in every column is essential to the argument.

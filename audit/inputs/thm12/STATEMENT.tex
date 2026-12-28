@@ -1,0 +1,80 @@
+% Notation macros used below
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\T}{\mathsf T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\J}{\mathbf J}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\avg}{\mathbb E}
+\newcommand{\B}{\mathbb B}
+
+% Conventions of the manuscript
+\noindent\textbf{Conventions.}
+Matrices are $N$ by $N$ unless indicated. Write $\J$ for the all-ones
+matrix and $\circ$ for entrywise multiplication. Root mean square error
+is Frobenius error divided by $N$. The subscript $p$ on a big-$O$ bound
+denotes dependence of the constant on a fixed clean fraction.
+High probability means probability tending to one as $N\to\infty$.
+The algorithms use real arithmetic with the stated rank and
+model parameters supplied. We work with the hidden clean mask
+through its promised properties only. Spectral calculations and convex
+fits are understood in the computational model stated in each result.
+We make no claim about bit complexity. The fixed-rank model starts
+in Section~\ref{fixedstart} and uses a different normalization.
+
+% Section 1: model, definitions and Theorems 1-2
+
+Let $X,Y$ be independent $N$ by $r$ standard Gaussian matrices and
+$M=XY^\T/\sqrt r$, so each entry has variance one.
+Assume $\log^4 N\le r\le N$, $0<D\le N$ and fix $0<p<1$.
+On a mask $G$ of independent Bernoulli entries of probability $q=D/N$,
+we observe $z_{ij}=M_{ij}+E_{ij}+w_{ij}$. The gross offset array $E$
+is fixed before the factors, sample and algorithmic randomness, with
+at least $pN$ zeros in each row. The perturbation $w$ can depend on
+everything and satisfies $|w_{ij}|\le\eps$ where a known bound
+$\eps=o(1)$ is given. Write $\mathcal R=\norm{\widehat M-M}_F/N$.
+Consistency means $\mathcal R\to0$ in probability, uniformly in the
+allowed fixed offsets and simultaneously in $w$.
+The success event may depend on $E$.
+
+\begin{thm}[Magnitude threshold]\label{box}
+Let $B=B_N\ge1$. Uniform consistency over $|E_{ij}|\le B$ is
+possible if and only if $r B^2/D\to0$.
+\end{thm}
+
+For a class $\mathcal E_N$ of arrays satisfying the row quota put
+\[
+ s=\sqrt{D/r},\qquad
+ m=\sup_{E\in\mathcal E_N}\frac1{N^2}\sum_{ij}
+                 \min\{1,|E_{ij}|^2/s^2\}.
+\]
+Thus $m\to0$ means that for every fixed $a>0$ the fraction of
+entries larger than $as$ in magnitude tends uniformly to zero.
+We call the class closed under reduction and rearrangement if it
+contains every array obtainable from a member by permuting its entries,
+reducing any magnitudes and choosing any signs, provided the final array
+respects the row quota.
+
+\begin{thm}[Tail criterion]\label{grow}
+Suppose $D/r\to\infty$. If $m\to0$, a randomized spectral estimator
+achieves, with probability tending to one,
+\[
+ \mathcal R\le C_p/\sqrt{\log\min\{s^2,1/m,1/\eps\}},
+\]
+where $1/0=\infty$. It suffices to supply the algorithm with an upper
+bound on $m$ tending to zero, using that bound in the rate.
+For classes closed under reduction and rearrangement, $m\to0$
+is also necessary.
+\end{thm}
+
+For the box, $m\le B^2/s^2$, giving sufficiency in
+Theorem~\ref{box}. Even a vanishing fraction of offsets much larger
+than $s$ is allowed by Theorem~\ref{grow}. The converse concerns a
+whole class, since a particular conspicuously large offset may easily
+be recognized. We do not assert optimality of the logarithmic rate.

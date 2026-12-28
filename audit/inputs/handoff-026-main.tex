@@ -1,0 +1,1991 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.06in,headheight=14pt]{geometry}
+\IfFileExists{glyphtounicode.tex}{\input{glyphtounicode}\pdfgentounicode=1}{}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsfonts}
+\usepackage{microtype,booktabs,fancyhdr,xcolor}
+\definecolor{pine}{RGB}{17,86,87}
+\usepackage[colorlinks,allcolors=pine,pdftitle={Matrix completion with a minority of clean entries}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{pine}Matrix completion with a minority of clean entries}
+\fancyhead[R]{\small Research draft \enspace / \enspace 27 December 2026}
+\fancyfoot[C]{\thepage}
+\setlength{\parskip}{2pt plus .5pt minus .5pt}
+\setlength{\parindent}{12pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\T}{\mathsf T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\J}{\mathbf J}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\avg}{\mathbb E}
+\newcommand{\B}{\mathbb B}
+\newcommand{\tr}{\operatorname{tr}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{pine}\textsc{Technical draft \quad / \quad 27 December 2026 \quad / \quad Internal review}}\par
+\vspace{12pt}
+\noindent{\LARGE\bfseries Matrix completion with a minority of clean entries\par}
+\vspace{10pt}
+\noindent
+How much can one learn about a low-rank matrix when only one percent of
+the readings are clean and their locations are hidden? We study additive
+offsets fixed independently of the latent factors. Their signs can agree
+on every corrupted entry. A further perturbation of size at most $\eps$
+per reading may depend on the entire experiment.
+
+\paragraph{Gaussian factors.}
+For a rank-$r$ Gaussian product scaled to unit entry variance, let $D$
+be the expected number of readings per row. Suppose a fixed positive
+fraction of each row is clean, with no column requirement. For
+$r\ge\log^4 N$ and offsets bounded by $B\ge1$ before sampling, the
+criterion for uniform consistency in root mean square as $\eps\to0$ is
+\[
+                             rB^2=o(D).
+\]
+The converse can use whole corrupted columns. With full observations
+and a sufficiently spread hidden clean mask, a second argument gives
+error $O(\eps)$ at positive noise levels $\eps\le r^{-C}$ for bounded
+offsets and $\log^4 N\le r\le N^c$. The exponents depend on the clean
+fraction. The algorithm uses Gaussian integration by parts to detect
+extra spectral directions, then fits a local model by convex optimization.
+
+\paragraph{Fixed rank.}
+For independent factors with bounded densities in the unit ball,
+the offsets can be unbounded and may depend on the sampling pattern.
+When each observed entry is independently clean with probability $p$,
+the first-order cost of linear stability is $N\log N/p$ readings
+under independent sampling and $N\log N/[-\log(1-p)]$ under regular
+sampling. A lower bound at the latter cost holds for every predetermined
+design.
+
+\medskip
+\noindent{\color{pine}\bfseries Results and review status}\par
+{\small
+\noindent\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}llr@{}}
+\toprule
+Result & Scope & Proof review & Page\\
+\midrule
+Thms.~\ref{box}--\ref{grow} & Magnitude and tail criteria & Unexamined & \pageref{box}\\
+Thm.~\ref{discrete} & Known sets of offsets, no quota & Unexamined & \pageref{discrete}\\
+Thm.~\ref{stable} & General bounded offsets, full data & Unexamined & \pageref{stable}\\
+Thm.~\ref{modes} & Separated offsets of low rank & Unexamined & \pageref{modes}\\
+Thms.~\ref{main}--\ref{fixed}, Cor.~\ref{flag} & Fixed rank and hidden graphs & Examined$^*$ & \pageref{main}\\
+\S\ref{boundaries} & Counterexamples and limitations & Mixed$^*$ & \pageref{boundaries}\\
+Appendix~\ref{sampled} & Proposed sampling extension & Unchecked & \pageref{sampled}\\
+\bottomrule
+\end{tabular*}\par
+\smallskip
+\noindent $^*$The earlier fixed-rank proof and its original boundary
+examples received an internal proof examination. The one-sided example
+and the absolute-loss comparison are unexamined. The combined manuscript
+has not had an independent examination. Priority remains open.\par}
+\clearpage
+\noindent\textbf{Conventions.}
+Matrices are $N$ by $N$ unless indicated. Write $\J$ for the all-ones
+matrix and $\circ$ for entrywise multiplication. Root mean square error
+is Frobenius error divided by $N$. The subscript $p$ on a big-$O$ bound
+denotes dependence of the constant on a fixed clean fraction.
+High probability means probability tending to one as $N\to\infty$.
+The algorithms use real arithmetic with the stated rank and
+model parameters supplied. We work with the hidden clean mask
+through its promised properties only. Spectral calculations and convex
+fits are understood in the computational model stated in each result.
+We make no claim about bit complexity. The fixed-rank model starts
+in Section~\ref{fixedstart} and uses a different normalization.
+
+\section{The magnitude of the errors at growing rank}\label{growing}
+
+Let $X,Y$ be independent $N$ by $r$ standard Gaussian matrices and
+$M=XY^\T/\sqrt r$, so each entry has variance one.
+Assume $\log^4 N\le r\le N$, $0<D\le N$ and fix $0<p<1$.
+On a mask $G$ of independent Bernoulli entries of probability $q=D/N$,
+we observe $z_{ij}=M_{ij}+E_{ij}+w_{ij}$. The gross offset array $E$
+is fixed before the factors, sample and algorithmic randomness, with
+at least $pN$ zeros in each row. The perturbation $w$ can depend on
+everything and satisfies $|w_{ij}|\le\eps$ where a known bound
+$\eps=o(1)$ is given. Write $\mathcal R=\norm{\widehat M-M}_F/N$.
+Consistency means $\mathcal R\to0$ in probability, uniformly in the
+allowed fixed offsets and simultaneously in $w$.
+The success event may depend on $E$.
+
+\begin{thm}[Magnitude threshold]\label{box}
+Let $B=B_N\ge1$. Uniform consistency over $|E_{ij}|\le B$ is
+possible if and only if $r B^2/D\to0$.
+\end{thm}
+
+For a class $\mathcal E_N$ of arrays satisfying the row quota put
+\[
+ s=\sqrt{D/r},\qquad
+ m=\sup_{E\in\mathcal E_N}\frac1{N^2}\sum_{ij}
+                 \min\{1,|E_{ij}|^2/s^2\}.
+\]
+Thus $m\to0$ means that for every fixed $a>0$ the fraction of
+entries larger than $as$ in magnitude tends uniformly to zero.
+We call the class closed under reduction and rearrangement if it
+contains every array obtainable from a member by permuting its entries,
+reducing any magnitudes and choosing any signs, provided the final array
+respects the row quota.
+
+\begin{thm}[Tail criterion]\label{grow}
+Suppose $D/r\to\infty$. If $m\to0$, a randomized spectral estimator
+achieves, with probability tending to one,
+\[
+ \mathcal R\le C_p/\sqrt{\log\min\{s^2,1/m,1/\eps\}},
+\]
+where $1/0=\infty$. It suffices to supply the algorithm with an upper
+bound on $m$ tending to zero, using that bound in the rate.
+For classes closed under reduction and rearrangement, $m\to0$
+is also necessary.
+\end{thm}
+
+For the box, $m\le B^2/s^2$, giving sufficiency in
+Theorem~\ref{box}. Even a vanishing fraction of offsets much larger
+than $s$ is allowed by Theorem~\ref{grow}. The converse concerns a
+whole class, since a particular conspicuously large offset may easily
+be recognized. We do not assert optimality of the logarithmic rate.
+
+\subsection{Spectral estimator and proof of sufficiency}
+Write $H=\min(s^2,1/m,1/\eps)^{1/64}$, $T=\sqrt{2\log H}$,
+$\tau=1/(H\sqrt r)$ and $J=s/H^{16}$. Thus $J\ge H^{16}$.
+Clip each observed reading to $[-J,J]$, fill missing entries by zero
+and divide by $q$ to form $Z$. Use the \emph{unclipped} readings
+in the phase calculation below. Let $P$ be the right singular projector of
+$Z$ above $\tau N$. Draw $L=\lceil C_p\log H\rceil$ common frequencies
+independently from the density $(1-|t|/T)/T$ on $[-T,T]$.
+Ignore $|t|<pT/8$. With $G$ the binary sampling mask and $z$ the
+readings, take in each row the first retained $t_i$ satisfying
+\[
+ u_i(t)=(qN)^{-1}\sum_{j:G_{ij}=1}\exp(\mathrm i t z_{ij}),
+ \qquad e^{t^2/2}|u_i(t)|\ge p/4 .
+\]
+Set $R_{ij}=G_{ij}\operatorname{Im}(\exp(\mathrm i t_i z_{ij})/
+u_i(t_i))/(qt_i)$ on observed entries and zero elsewhere, including
+rows with no selection. Return $RP$. An optional rank-$r$ truncation
+costs at most a factor two in error. This is a polynomial spectral
+procedure with elementary functions, without a bit complexity claim.
+
+\begin{proof}
+We use operator norm unless indicated. Constants can depend on the fixed $p$.
+Here $D/r\to\infty$ implies $r=o(N)$.
+With high probability both factor operator norms are at most $2\sqrt N$,
+$\sigma_{\min}(X)\ge\sqrt N/2$, and for $b_i=x_i/\sqrt r$ all
+$\norm{b_i}^2=1+O(\sqrt{\log N/r})$, likewise on the other side.
+These follow from Gaussian concentration. Thus $M$ has row and column
+norms $O(\sqrt N)$ and by Gaussian tails maximum entry $O(\sqrt{\log N})$.
+
+\paragraph{Selecting frequencies.}
+Let $\phi_i(t)=N^{-1}\sum_j\exp(\mathrm i t E_{ij})$ and
+$\mu_i(t)=\exp(-t^2\norm{b_i}^2/2)\phi_i(t)$.
+The triangular distribution has nonnegative characteristic function,
+a squared sinc. Thus $\avg_t\operatorname{Re}\phi_i(t)\ge p$.
+The discarded interval has mass at most $p/4$, leaving probability
+at least $p/4$ of a retained draw with real part at least $p/2$.
+For large $C_p$ the expected fraction of failures is at most
+$H^{-3}$. Markov's inequality gives at most $H^{-2}N$ rows
+without such a draw with high probability. Conditional on $X$ and the
+list, each row has independent Gaussian projections over columns.
+Scalar Bernstein and the bound $|\exp(\mathrm i t w)-1|\le T\eps$
+give simultaneously
+\[
+ |u_i(t)-\mu_i(t)|\le C(\sqrt{\log N/D}+T\eps)=:b .
+\]
+Here sampled degrees are at most $2D$ with high probability.
+Since $T^2\sqrt{\log N/r}=o(1)$ and $H^2 b=o(1/T)$, every row
+with a good draw succeeds, and any selected draw satisfies
+$|\phi_i|\ge p/8$, $|\mu_i|\ge p/(8H)$. Failed rows cost $O(1/H)$
+in normalized Frobenius error by the row bound. Below all estimates
+hold before row selection, or uniformly over possible selections.
+
+\paragraph{Two estimates for sampling.}
+Write $E_c=\operatorname{clip}_J(E)$ and $Z_0=M+E_c$.
+Let $F=\operatorname{clip}_J(M+E)-Z_0$. Each $|F_{ij}|\le |M_{ij}|$
+by monotonicity and the Lipschitz bound for clipping. It vanishes
+unless $|E_{ij}|>J/2$ or $|M_{ij}|>J/2$. The former set has
+fraction at most $4mH^{32}\le4H^{-32}$. Since the mean fourth
+moment of $M$ is bounded, its empirical fourth moment is at most
+$H^2$ with high probability by Markov. Cauchy--Schwarz on the first
+set and the fourth moment bound on the second give
+$\norm F_F/N=O(H^{-6})$.
+
+Conditional on the complete matrix, sampling without $w$ contributes
+operator error $O(NJ/\sqrt D)$ for $Z_0+F$ and $O(N/\sqrt D)$
+for each complete phase matrix. Indeed apply \cite[Corollary 3.12
+and Remark 3.13]{bvh} to symmetric dilations before dividing by $q$.
+Divide the clipped readings by $J$ for this estimate. The variance
+sums are then $O(D)$ and the entry bound times $\sqrt{\log N}$
+is $O(\sqrt D)$. Use real and imaginary parts and union
+bound over the list. Combining rows of $L$ such errors costs at most
+$\sqrt L$ in operator norm by summing squared output norms.
+
+Let $k=\lceil C_0 J^2 H^2r\rceil$ for a sufficiently large fixed constant.
+With high probability every real matrix $A$ with $|A_{ij}|\le G_{ij}/q$
+has square root sum of its top $k$ squared singular values at most $2N$.
+Indeed test against all rank at most $k$ matrices $V$ of Frobenius norm
+one. The supremum is bounded by $\sup_V\sum G_{ij}|V_{ij}|/q$.
+Its mean part is at most $N$ by Cauchy--Schwarz. The expected supremum
+of the absolute centered part is, by symmetrization and the Rademacher
+contraction inequality for absolute value, at most
+\[
+ Cq^{-1}\avg\sup_V|\langle G\circ S,V\rangle|
+ \le Cq^{-1}\sqrt{k}\,\avg\norm{G\circ S}
+ \le C N\sqrt{k/D}=o(N),
+\]
+where $S$ has independent fair signs and the last estimate again uses
+\cite{bvh}. Markov proves the assertion. Indeed $k/D=O(H^{-30})$.
+Since clipping is nonexpansive, the sampled adaptive change in $Z$
+splits by singular truncation into a head of Frobenius norm at most
+$2N\eps$ and a tail of norm at most $2N\eps/\sqrt k$. Add $F$ to
+the head to form $W_1$ and the sampling error to the tail to form
+$W_2$. Thus $Z=Z_0+W_1+W_2$, with
+\[
+ \norm{W_1}_F/N=O(H^{-6}+\eps),\qquad
+ \norm{W_2}/N=O(J/\sqrt D+\eps/\sqrt k)=o(\tau).
+\]
+Since $\norm{Z_0+W_1}_F=O(JN)$ with an absolute constant, fewer
+than $k$ singular values exceed $\tau N/2$ for large enough $C_0$.
+Thus $\operatorname{rank}P\le k$ by the singular value perturbation bound.
+
+\paragraph{Full phases and capture.}
+Let $R_0$ denote the full selected phase ratios using unperturbed
+readings and $\mu_i$ in place of $u_i$, zero on failed rows.
+After projection the adaptive phase error costs $O(H\eps)$ in
+normalized Frobenius norm by the top-$k$ estimate applied directly
+to the selected real errors. The sampling term costs
+$O(H\sqrt{Lk/D})$ using the operator bound, and replacing denominators
+on full phases costs $O(H^2 b)$ entrywise. All are $o(1/T)$.
+
+Put $U=X(X^\T X)^{-1}$. Since
+$\avg\norm{X^\T E_c}_F^2=r\norm{E_c}_F^2$, Markov gives
+$\norm{U^\T E_c}_F=O(JH\sqrt r)$ with high probability.
+Use $M=XU^\T(Z-E_c-W_1-W_2)$, $\norm{Z(I-P)}\le\tau N$ and
+$\norm{XU^\T}=1$ to obtain
+\[
+ \norm{M(I-P)}_F/N
+ \le C(\sqrt r\,\tau + JH\sqrt{r/N}+H^{-6}+\eps+\sqrt r\,\norm{W_2}/N)
+ =O(1/H).
+\]
+
+\paragraph{Projection of the centered residual.}
+For each fixed retained $t$ use only rows with $|\phi_i(t)|\ge p/8$,
+setting the rest to zero. Define on the valid rows
+\[
+ \beta_{ij}=\operatorname{Im}(\exp(\mathrm i t E_{ij})/\phi_i(t))/t,
+ \qquad \xi_{ij}=R_{0,ij}(t)-\beta_{ij}-M_{ij}.
+\]
+Conditional on $X$ and the list, the entries of each residual row are
+independent, centered and have second moments $O(H^2)$. Moreover
+$\sum_j\avg[y_j\xi_{ij}]=0$, since
+$\avg[y\exp(\mathrm i t b^\T y)]=\mathrm i t b\exp(-t^2\norm b^2/2)$.
+The individual coefficients of $b_i$ in the phase covariance are
+$\operatorname{Re}(\exp(\mathrm i t E_{ij})/\phi_i(t))$, averaging
+exactly to one. Therefore for a transposed residual row $\xi_i$,
+\[
+ \avg\norm{E_c\xi_i}^2\lesssim_p H^2\norm{E_c}_F^2,\qquad
+ \avg\norm{Y^\T\xi_i}^2\le C N r H^2.
+\]
+For the second inequality subtract each vector mean, whose sum vanishes,
+and use Gaussian fourth moments. Sum over rows and all $L$ choices.
+For the selected residual matrix $\Xi$ with failed rows zero, Markov
+and the factor norm bounds give with high probability
+\[
+ \norm{\Xi Z_0^\T}_F\lesssim_p J H^2\sqrt L N^{3/2},\qquad
+ \norm{\Xi}_F\le C H^2\sqrt L N .
+\]
+
+We also need $\norm{\Xi}\le C H\sqrt L N/\sqrt r$. For a fixed draw,
+the bilinear form against fixed unit vectors is centered conditional
+on $X$ and the list. It is $C H\norm X/\sqrt r$-Lipschitz in the
+Gaussian matrix $Y$ in Frobenius norm. Indeed each column map acts
+coordinatewise on $Xy_j/\sqrt r$ with derivatives bounded by $CH$,
+and the column coefficients have squared sum one. Gaussian concentration
+on two $1/4$-nets of size at most $9^N$ each proves the bound without
+$\sqrt L$ for each fixed draw. Combine rows as before.
+
+Finally $\norm{\Xi P}_F\le\norm{\Xi Z^\T}_F/(\tau N)$. Consequently
+\[
+ \frac{\norm{\Xi P}_F}{N}\le
+ \frac{\norm{\Xi Z_0^\T}_F+\norm\Xi\norm{W_1}_F+
+       \norm\Xi_F\norm{W_2}}{\tau N^2}
+ =o(1/T).
+\]
+Indeed the three terms are bounded respectively by constants times
+$\sqrt L H^3J\sqrt{r/N}$, $\sqrt L H^2(H^{-6}+\eps)$ and
+$\sqrt L H^3(J/s+\eps\sqrt{r/k})$. Here $J/s=H^{-16}$ and
+$\eps\le H^{-64}$.
+The selected bias is bounded entrywise by $64/(p^2T)$.
+Combining the three estimates on successful rows and the earlier
+failed-row bound proves the result.
+\end{proof}
+\subsection{Why the scale is necessary}
+
+We give the lower bound with $w=0$. Suppose first that $m$ is bounded
+below along a subsequence. Some admissible array then has at least
+$cN^2$ entries of magnitude at least $cs$ for a fixed $c>0$.
+By reduction and rearrangement we may fill $\lfloor c'N\rfloor$
+whole columns with arbitrary numbers in $[-cs,cs]$ for fixed
+$0<c'<\min(c,1-p)$, leaving every other entry clean.
+For the box converse, on a subsequence with $D/(rB^2)$ bounded,
+use instead the whole interval $[-B,B]$ on any fixed fraction of
+columns below $1-p$. In either case the available half-width $b$ obeys
+$D/b^2=O(r)$.
+
+Choose offsets independently there with density
+$b^{-1}\cos^2(\pi t/(2b))$ on $[-b,b]$. This prior is supported on
+allowed fixed arrays. Disclose $X$, the corrupted columns and the last
+$r-k$ coordinates of every $y_j$, where $k=\min(r,\lfloor N/4\rfloor)$.
+After subtracting their known contribution, a corrupted column is
+a regression with unknown standard Gaussian $k$-vector $v$ and
+design rows $x_{i,1:k}/\sqrt r$ at the sampled locations.
+Let $S$ be the gradient in $v$ of the log joint density of $v$
+and the observations conditional on design and mask. Integration
+by parts gives $\avg\langle\widehat v-v,S\rangle=k$ for any bounded
+estimate, including one using all other data. The density vanishes
+at the endpoints of the error intervals. The score has mean square
+\[
+  \avg\norm S^2=k+\frac{\pi^2}{b^2}\frac{Dk}{r}=O(k).
+\]
+Here the prior contributes $k$, each independent scalar error has
+location information $\pi^2/b^2$, and we averaged over the random
+design and mask. Hence $\avg\norm{\widehat v-v}^2\ge c_1 k$
+by Cauchy--Schwarz.
+
+If a uniformly consistent matrix estimate existed, choose a uniformly
+random corrupted column. Its Euclidean error divided by $\sqrt N$
+would tend to zero in probability, by averaging truncated squared errors
+over the corrupted columns. The first $k$ columns of $X$ have least
+singular value at least $c_2\sqrt N$ with high probability by the
+Gaussian singular value bound. Least squares on the estimated full
+column after subtracting the disclosed contribution thus gives
+$\norm{\widehat v-v}/\sqrt k\to0$ in probability, since $r/k=O(1)$.
+Project onto the ball of radius $2\sqrt k$. This preserves convergence
+and makes the normalized squared errors uniformly integrable by the
+Gaussian fourth moment. Their expectations would vanish, contradicting
+the score bound. This proves both converses.
+
+\paragraph{Fixed accuracy.}
+For fixed $p,B$ and any target $0<\eta<1$, there are constants
+$K,\eps_0,N_0$ such that for $N\ge N_0$, $D\ge Kr$ and
+$\eps\le\eps_0$ the spectral procedure with these input bounds attains
+$\mathcal R\le\eta$ with probability at least $1-\eta$.
+Otherwise taking $K,N_0\to\infty$ and $\eps_0\to0$ gives a sequence
+contradicting the upper bound. The score proof with $b=B$
+also rules out arbitrarily accurate recovery at a bounded ratio $D/r$.
+The obstruction uses wholly corrupted columns. It is specific to a
+quota on rows alone.
+
+
+\section{Recovering every offset from a known set}
+Return to the Gaussian product $M=XY^\T/\sqrt r$ with independent
+standard normal entries in both factors. A restriction on the possible
+values of the offsets can replace the clean quota entirely.
+
+\begin{thm}[Decoding a known set of offsets]\label{discrete}
+Let $r\ge\log^4 N$ and $r^2\log^2 N=o(\min(D,D^3/N))$.
+On a Bernoulli mask of density $D/N$ the offsets may depend on the
+mask independently of the factors. Suppose they lie in a known fixed
+finite set or a fixed finite union of translates of a common lattice
+in $\R$. For $\eps\le c/r$ with $c>0$ sufficiently small depending
+on the set, a polynomial time procedure recovers every observed offset
+exactly with probability tending to one, uniformly over adaptive
+perturbations bounded by $\eps$. With full observations the resulting
+maximum entry error is at most $\eps$. At $\eps=0$ even the unobserved
+entries can be recovered exactly with high probability.
+\end{thm}
+
+\begin{proof}
+Write $\Delta$ for the minimum spacing, excluding the trivial singleton.
+Use the lattice period or a period larger than the diameter in the
+finite case. Choose a real trigonometric polynomial $h$ with
+$(h,h',h'',h''')=(0,1,0,0)$ at each permitted phase. Indeed interpolate
+an ordinary complex polynomial at the distinct circle nodes by Hermite
+interpolation and take real parts. The change of derivative data under
+the exponential map is triangular with nonzero diagonal. Multiply each
+frequency-$s$ coefficient by $\exp(s^2/2)$ (angular frequency) to
+obtain $g$. Then $\avg g(a+G)=h(a)$ for standard normal $G$.
+All derivatives used below are bounded by constants depending on the set.
+
+Average
+\[
+ r\,g(Z_{i\ell})g(Z_{k\ell})g(Z_{kj})
+\]
+over observed paths with $k\ne i,\ell\ne j$. Condition on the mask,
+offsets and endpoint factors $x_i,y_j$. First omit the perturbations.
+Put $t=C\sqrt{\log N/r}$. With high probability all squared factor
+norms divided by $r$ differ from one by at most $t$ and
+$\max |M_{ij}|=O(\sqrt{\log N})$ by Gaussian tails. Condition only
+on typical endpoints. For $u=x_i/\sqrt r,v=x_k/\sqrt r$, the analogous
+norm bound for $v$ and $|u^\T v|\le t$ fail with conditional probability
+at most $N^{-12}$ for large $C$.
+
+Integrating over $y_\ell$, the first two factors without $r$ have
+product mean $u^\T v+O(t^3)$. Indeed, at variance $1+O(t)$ the
+means of $g,g',g''$ at any permitted shift are respectively
+$O(t^2),1+O(t^2),O(t)$ since differentiating in variance applies
+half the second derivative. Taylor expansion in covariance through
+order two gives products of the corresponding derivative means divided
+by the factorial, with uniform cubic remainder by the finite Fourier
+sum. The exceptional tail contributes $O(N^{-6})$ by Cauchy--Schwarz.
+Gaussian integration by parts in $x_k$ now gives
+\[
+ \avg[(u^\T v)g(x_k^\T y_j/\sqrt r+a)]
+ = (M_{ij}/r)(1+O(t^2)).
+\]
+Thus the scaled bias is $O(rt^3+\sqrt{\log N}\,t^2+rN^{-6})=o(1)$.
+
+For each endpoint pair expose the two outer stars first. Their sizes
+are of order $D$ uniformly by Chernoff bounds. The independent middle
+edges then give $m\asymp D^3/N$ paths and maximum middle degree
+$b=O(D^2/N+\log N)$ uniformly by the same bounds and a union bound.
+Changing an internal factor of middle degree $d$ changes the average
+by at most $Crd/m$. The sum of squared changes is $O(r^2b/m)$ since
+the degrees sum to $2m$. Bounded differences and a union bound give
+uniform fluctuations $O(r\sqrt{b\log N/m})=o(1)$.
+
+Perturbations cost $O(r\eps)$ by boundedness and Lipschitz continuity.
+Subtract the estimate from each observed reading and round to the
+nearest permitted value. The total error is below $\Delta/2$ for small
+$c$. After subtraction the noiseless case follows by nuclear norm
+completion \cite[Theorem 1]{completion}. Indeed Gaussian row norm
+and least singular value bounds give coherence $O(1)$ for both spaces
+and $D\gg r\log^2 N$. Intersect the completion and decoding events
+without conditioning on decoding success.
+\end{proof}
+
+
+
+\section{Stable recovery for general bounded offsets}\label{stein}
+\noindent\textit{Provisional proof. This section has not had independent
+examination.} Here we read all entries. The key distinction between
+a genuine Gaussian direction and a spurious one appears after conditioning
+on a residual. If an extra direction survives our tests, a certain
+linear combination of that direction and the residual must look diffuse.
+Yet it reproduces a row of offsets, which has an atom at zero.
+
+\begin{thm}[Local stability at growing rank]\label{stable}
+Fix $0<p<1$ and $B<\infty$. There exist $c,C>0$ depending on $p$
+such that the following holds for $\log^4 N\le r\le N^c$.
+Observe $Z=M+E+w$ with $M=XY^\T/\sqrt r$ as in Section~\ref{growing}.
+The array $|E_{ij}|\le B$ is fixed independently of $X,Y$.
+Its zeros contain a hidden binary mask $H$ with minimum row and column
+degrees at least $pN$ and
+$\norm{H-\rho\J}_{\op}=o(N/r)$ for some $\rho\in[0,1]$.
+In particular a Bernoulli clean mask of any fixed density greater
+than $p$ suffices with high probability, and $E$ may depend on that mask.
+
+For known $0\le\eps\le r^{-C}$ and tolerance $0<\eta<1$ a polynomial
+time procedure in the real arithmetic model, using spectral decompositions,
+elementary functions and convex programs, achieves
+\[
+        \norm{\widehat M-M}_F/N\le C_p(\eps+\eta)
+\]
+with high probability simultaneously for all $|w_{ij}|\le\eps$.
+Here the constant depends on $p$ and the number of refinement rounds
+is $O(1+\log(1/\eta))$. Take $\eta=\eps$ when $\eps>0$
+to obtain a linear error bound.
+\end{thm}
+
+There is no lower bound on nonzero offsets and no assumption about their
+signs or singular values. The guarantee at zero noise gives arbitrary
+precision. The restriction on $\eps$ concerns the radius of stability.
+Only the row quota is needed for initialization. The later use of
+clean entries in every column is essential to the argument.
+
+\subsection{Finding the Gaussian space}
+We use the non-Gaussian component analysis identity of
+Blanchard et al.~\cite[Proposition 1 and Eq.~(2)]{ngca}.
+See also the spectral methods of Tan and Vershynin~\cite{tvngca}.
+Here the columns have different fixed shifts. We must exhibit tests
+that detect every surplus subspace despite those shifts.
+
+Put $\alpha=\sqrt{N/r}$, $U=X/\sqrt N$, and let $P$ project onto its
+columns. Write $t_j=Z_{:j}/\alpha=Uy_j+d_j+n_j$ where
+$d_j=E_{:j}/\alpha$, $n_j=w_{:j}/\alpha$.
+Brackets denote empirical averages over columns. Let
+$h=N^{-1/4}+\eps$. Constants below can depend on $p,B$.
+We use $m$, an even integer depending only on $p$, specified below.
+For the crude bounds one may take $b=10m+60$, $C=b+50$ and
+$c=1/(8C)$. In particular $r^b h=o(r^{-30})$.
+
+With high probability the row norms of $X,Y$ and all $\norm{t_j}$
+are $O(\sqrt r)$. Moreover
+\[
+ \norm{U^\T U-I}_{\op}+\max_j\norm{U^\T d_j}
+       +\norm{\langle d_j y_j^\T\rangle}_F=O(r^2 h).
+\]
+Use Gaussian tails for the first two terms and the expected squared
+Frobenius norm $O(r^2/N)$ for the last. The same sample covariance
+estimate holds for $Y$. Thus $Q=\langle tt^\T\rangle$ satisfies
+$\norm{(Q-I)U}_F=O(r^5 h)$ by expansion, using
+$\max_j\norm{n_j}\le\sqrt r\,\eps$. Let $S$ project onto the eigenvalues
+of $Q$ in $[1/2,2]$. Then
+\[
+ \norm{(I-S)U}_F\le 2\norm{(Q-I)U}_F,\qquad
+ \operatorname{rank}S=O(r),\qquad
+ \max_i\alpha\norm{S e_i}=O(1).
+\]
+Indeed use the gap from one outside the window, the trace bound and
+$S\preceq2Q$ together with bounded row root mean squares of $Z$.
+Nuisance eigenvalues inside the window are allowed.
+
+\paragraph{Linear tests.}
+Identify subspaces with their orthogonal projectors. For $W\subseteq S$
+form $R_{ij}=Z_{ij}-\alpha e_i^\T Wt_j$.
+Take $s_0$ on a geometric grid doubling from $1/(4\sqrt r)$ until
+it exceeds $r$, and $\omega=\ell/s_0$, $0\le\ell\le L=L(p)$ integral.
+For $0\le a<m$ let $T_a(t)=t^{\otimes a}$ and define, for $u\in S$,
+\[
+ D_{i,a,\omega}(W)u=
+ \left\langle e^{\mathrm i\omega R_{ij}}
+ \left[(u^\T t_j)T_a(t_j)-\partial_u T_a(t_j)
+ -\mathrm i\omega\alpha e_i^\T(I-W)u\,T_a(t_j)\right]\right\rangle .
+\]
+Here $\partial_u$ is the directional derivative. Stack real and imaginary
+parts with weight $1/\sqrt N$ to form $D(W)$. This is polynomial size
+for fixed $p$, even with explicit tensors. The preceding bounds give
+$\norm{D(W)}_{\op}=O(r^{m+4})$.
+
+We claim, simultaneously over $W\subseteq S$,
+\begin{equation}\label{stein-pass}
+                \norm{D(W)SU}_F=O(r^b h).
+\end{equation}
+First set $w=0$, take $u=Ue_k$ using the formula on the ambient
+space, and replace $\alpha We_i$ throughout by a fixed vector $l$
+of bounded norm. Conditional on $X$, integration by parts in $y_{jk}$
+cancels the derivatives exactly against the term with $y_{jk}$ in
+place of $u^\T t_j$. In particular the derivative of the residual
+is $\alpha e_i^\T u-l^\T u$. The discrepancy $u^\T t_j-y_{jk}$
+has conditional root mean square $O(r^2h)$, so the mean tensor
+has norm $O(r^{m+5}h)$ by Cauchy--Schwarz and Gaussian moments.
+
+Here are details of uniformity in $l$. Truncate columns at
+$\norm{y_j}\le 3\sqrt r$, with superpolynomially small tail cost.
+Factoring out $l^\T u$ where present, all averages have the form
+$\langle H_j e^{-\mathrm i\omega l^\T t_j}\rangle$ with independent
+column data and $\norm{H_j}\le C_{m,p,B} r^{m+4}$ in tensor norm.
+The coefficient $\alpha e_i^\T u$ is bounded by the factor row bound
+even before using $S$. Symmetrize the centered supremum in tensor
+norm. Conditional on the columns, for a real coordinate with weights
+$h_j$ the expected supremum of the absolute signed sum is at most
+\[
+ C(1+|\omega|\max_j\norm{t_j})\Big(\sum_j |h_j|^2\Big)^{1/2}.
+\]
+Indeed subtract the value at zero and use scalar Rademacher contraction
+for sine and cosine on the weighted linear forms. Bounded differences
+in the signs gives the same bound up to constants in second moment
+after squaring. Sum these second moments over coordinates before
+taking square roots. Explicitly, the squared norm of the signed
+supremum is bounded by the sum of squared coordinate suprema,
+and $\sum_{\nu,j}|H_{j,\nu}|^2=\sum_j\norm{H_j}^2$ over tensor
+coordinates $\nu$. The resulting expected deviation for the average
+is $O(r^{m+6}/\sqrt N)$ independently of tensor dimension. Bounded
+differences in the columns now gives $O(r^{m+7}N^{-1/4})$ uniformly
+over the indices by a union bound. This reasoning allows data-dependent
+$l=\alpha We_i$.
+
+Restoring $w$ changes each tensor by $O(r^{m+8}\eps)$ by telescoping
+the tensor products and using the phase Lipschitz bound. Replacing
+$U$ by $SU$ in the inputs incurs the preceding projection error times
+a polynomial factor. In the only term with an unbounded coordinate
+coefficient use
+$\sum_i\alpha^2\norm{e_i^\T(I-S)U}^2/N=\norm{(I-S)U}_F^2/r$.
+Stacking $O_p(\log r)$ tests per row and summing over $r$ input
+columns gives \eqref{stein-pass} with the stated slack.
+
+
+\paragraph{Why extra dimensions are detectable.}
+Suppose $\dim W>r$ and $\norm{(I-W)U}_F\le r^{-20}$. Put
+$b_i=\alpha W(I-P)e_i$, $s_i=\norm{b_i}$. Then
+\[
+ \frac1N\sum_i s_i^2=\frac{\tr(W(I-P))}{r}\ge\frac1r,
+ \qquad \max_i s_i=O(1),
+\]
+where the second bound uses the leverages of $S$ and $P$.
+Thus $\Omega(N/r)$ rows have $s_i\ge1/(2\sqrt r)$. The array
+\[
+ R_{ij}+b_i^\T t_j-E_{ij}
+       =w_{ij}+M_{ij}-\alpha e_i^\T PWt_j
+\]
+has root mean square $O(r^{-20}+r^b h)$ by the bound on $P(I-W)$,
+$\norm{t_j}=O(\sqrt r)$ and the bounds on $P d_j,n_j$.
+Discard rows where this row root mean square exceeds $r^{-2}$,
+losing $o(N/r)$ rows.
+
+For a remaining large row let $v=b_i/s_i\in W$ and choose
+$s_0\le s_i<2s_0$. Put $g_j=v^\T t_j$ and $\lambda=s_i/s_0$.
+If every unscaled test for this row and scale on $v$ has norm at
+most $\kappa$, contraction with $v^{\otimes a}$ gives
+\[
+ \left|\left\langle e^{\mathrm i\ell R_{ij}/s_0}
+       (g_j^{a+1}-a g_j^{a-1})\right\rangle\right|\le\kappa .
+\]
+The second term is omitted at $a=0$. The residual derivative
+vanishes since $v\in W$. By induction the weighted moments through
+degree $m$ equal the corresponding moments of a standard Gaussian
+$G$ times the average weight, up to $O_m(\kappa)$. Taking $\ell=0$
+controls the absolute $m$th moment. Taylor expansion of
+$e^{\mathrm i\ell\lambda g_j}$ to degree $m-1$ now yields
+\[
+ \left|\left\langle
+ e^{\mathrm i\ell(R_{ij}/s_0+\lambda g_j)}\right\rangle\right|
+ \le e^{-\ell^2/2}+p/8 .
+\]
+Indeed choose $L$ first, then $m$ even so that
+$2(2L)^m\avg|G|^m/m!<p/16$, then $\kappa>0$ sufficiently small.
+
+The nonnegative polynomial
+$F(x)=|\sum_{k=0}^L e^{\mathrm ikx}/(L+1)|^2$ has Fourier weights
+summing to one, each at most $1/(L+1)$. Choose $L$ so that
+$\sum_{\ell\in\mathbb Z} e^{-\ell^2/2}/(L+1)<p/4$.
+The average of $F((R_{ij}+s_i g_j)/s_0)$ is then below $p/2$.
+But $F(0)=1$ and the zero offsets give a lower bound
+$p-O_L(r^{-3/2})$ by the row error and Lipschitz continuity.
+This contradiction forces a violation on each retained large row.
+Although $v$ varies by row, summing squared Frobenius norms gives
+$\norm{D(W)W}_F^2\gtrsim1/r$, hence
+$\norm{D(W)W}_{\op}\gtrsim 1/r$.
+
+\paragraph{Accumulating the tests.}
+Initialize $A=0$ on $S$. Take $W$ to be the spectral subspace of
+$A$ for eigenvalues at most $r^{-4}$. Stop when $\dim W\le r$,
+otherwise add $D(W)^\T D(W)$ to $A$ on $S$ and repeat.
+Through $r^2$ steps,
+$\tr(U^\T SASU)\le O(r^2(r^bh)^2)$ by \eqref{stein-pass}.
+Hence $\norm{(I-W)U}_F\le r^{-20}$ by the cutoff and the initial
+bound on $S$. In particular $\dim W\ge r$.
+At each nonterminal step $\log\det(I+r^4 A)$ increases by at least
+$\log(1+c_0r^2)$ for some $c_0>0$. Indeed apply the determinant
+identity to the update and use $(I+r^4A)^{-1}\succeq W/2$.
+The log determinant is $O(r\log r)$ throughout the first $r^2$ steps
+by the rank and norm bounds. Thus the algorithm stops with dimension
+$r$. Now $\norm{W-P}_F=O(r^{-20})$ and $WZ$ has root mean squared
+error at most $r^{-10}$ by the bounds on $Pd_j,n_j$.
+
+\subsection{Refinement with a hidden clean minority}
+The proof uses local quadratic curvature on clean entries and
+a fixed clipped score on the others. Huber loss for oblivious
+outliers has substantial precedent \cite{dorsi,regob}.
+
+\paragraph{Clean tangent bound.}
+Write $L=AY^\T+XD^\T$ with $X^\T A=0$ for an arbitrary tangent
+matrix at $M$. With high probability,
+\[
+              \norm{H\circ L}_F^2\ge\gamma\norm L_F^2
+\]
+for a constant $\gamma>0$ depending on $p$. Indeed Gaussian sample
+covariance concentration on the fixed neighborhoods gives a lower
+bound $c_1 pN(\norm A_F^2+\norm D_F^2)$ for the two diagonal squares.
+In the cross term the contribution of $\rho\J$ vanishes. Expanding
+the two inner products in coordinates and applying Cauchy--Schwarz
+bounds the remaining inner product by
+\[
+ \norm{H-\rho\J}_{\op}
+ \left(\sum_i\norm{a_i}^2\norm{x_i}^2
+       \sum_j\norm{d'_j}^2\norm{y_j}^2\right)^{1/2}
+       =o(N)\norm A_F\norm D_F,
+\]
+where $d'_j$ denotes row $j$ of $D$. This proves the assertion.
+For Bernoulli masks the degree and spectral assumptions follow
+by Chernoff bounds and Hoeffding on sphere nets.
+
+\paragraph{Restoring row accuracy.}
+Suppose a current estimate has root mean square error at most
+$\delta$ with $\eps\le\delta\le r^{-10}$. Take its top $r$ left
+singular vectors $V$ as an orthonormal frame. Then
+$\norm{(I-VV^\T)X}_{\op}\lesssim\sqrt{Nr}\,\delta$ by best
+approximation and the least singular value of $Y$.
+Put $T=V^\T X/\sqrt N$, which is well conditioned with singular
+values tending to one. Fit every column of $Z$ by absolute regression
+on $\sqrt{N/r}V$ with coefficient norm at most $5\sqrt r$.
+The ideal design $XT^{-1}/\sqrt r$ has true coefficient $Ty_j$.
+Switching designs costs $O(\sqrt r\,\delta)$ in mean absolute loss
+uniformly on this ball by the preceding projection bound.
+
+For a displacement $z$ the ideal loss increases by at least
+$c_p\norm z/\sqrt r-2\eps$. On the clean neighborhood use the
+uniform lower bound for Gaussian absolute projections, obtained
+by a sphere net and the sample covariance bound. Elsewhere use
+the subgradient $\operatorname{sign}(E_{ij})$, taking zero at zero.
+Indeed
+$\norm{N^{-1}\sum_i\operatorname{sign}(E_{ij})x_i}=O(\sqrt{r/N})$
+simultaneously by Gaussian tails. Consequently every fitted coefficient
+differs from $Ty_j$ by $O_p(r\delta)$.
+Use these fitted vectors as the next design divided by $\sqrt r$,
+regressing each row with the same radius. The ideal coefficients
+are $T^{-\T}x_i$, and this design change costs $O_p(r\delta)$
+in average absolute loss. The transposed argument gives errors
+$O_p(r^{3/2}\delta)$. Undo the two inverse coordinate changes in
+the analysis only. Both resulting factors $X',Y'$ have maximum row
+errors $O_p(r^2\delta)$, and their product $M'=X'Y'^\T/\sqrt r$
+and tangent space $\mathcal T'$ are computable without $T$.
+
+\paragraph{A convex correction.}
+The tangent projectors at $M'$ and $M$ differ by $O_p(r^2\delta)$
+in Frobenius-induced operator norm, by the factor singular values
+and the tangent projection formula. Thus the clean inequality holds
+on $\mathcal T'$ with constant $\gamma/2$. The comparison point
+\[
+ Q_0=M'+[(X-X')Y'^\T+X'(Y-Y')^\T]/\sqrt r
+\]
+lies in $\mathcal T'$, differs from $M$ entrywise by
+$O_p(r^4\delta^2)$ and from $M'$ by at most $r^3\delta$.
+Minimize the sum of Huber losses of $Z-Q$ over $Q\in\mathcal T'$
+with $\max_{ij}|(Q-M')_{ij}|\le r^3\delta$. Use threshold
+$\tau=4r^3\delta$ and derivative equal to clipping at $\pm\tau$.
+Clean terms remain quadratic throughout this box. Convexity of
+the other terms and comparison with $Q_0$ give, for $\Delta=Q-Q_0$,
+\[
+ (\gamma/4)\norm\Delta_F^2\le
+       \langle\operatorname{clip}_\tau(Z-Q_0),\Delta\rangle .
+\]
+Replacing the clipped residual by $F=\operatorname{clip}_\tau(E)$
+costs at most $N(\eps+O_p(r^4\delta^2))\norm\Delta_F$.
+The projection of $F$ onto the true tangent has Frobenius norm
+$O(\tau\sqrt{Nr})$ by Gaussian tails on each row of $FY,F^\T X$
+and the least singular values of the factors. This holds uniformly
+in $\tau$ since $F/\tau$ is affine in $1/\tau$ between consecutive
+breakpoints and only $O(N^2)$ endpoints and limits are needed.
+Changing tangent projectors costs $O_p(r^2\delta)N\tau$. Thus
+\[
+ \norm{Q-M}_F/N\le C_p(\eps+r^5\delta^2+r^3\delta\sqrt{r/N})
+ \le C_p\eps+\delta/4 .
+\]
+Start at $r^{-10}$ and halve the bound until it is within a sufficiently
+large constant factor of $\max(\eps,\eta)$. Average absolute loss
+tolerances $\delta$ and a sufficiently small constant times
+$N^2\delta^2$ in summed Huber loss preserve contraction with slack.
+These fits are convex programs with quadratic or linear constraints
+and standard convex loss representations. This proves
+Theorem~\ref{stable}. \hfill$\square$
+
+\section{Continuous offsets with several strong modes}
+A different mechanism works for an unknown array of continuously
+varying offsets. Here we need a random clean mask. All entries are read.
+Write $H$ for an independent Bernoulli clean mask of fixed density
+$p\in(0,1)$ and $q=1-p$. Products denoted by $\circ$ are entrywise.
+
+\begin{thm}\label{modes}
+Suppose $\log^4 N\le r=o(\sqrt{N/\log N})$ in the Gaussian model.
+Let $A$ be any fixed rank $k=o(\sqrt r)$ matrix with
+$a\le |A_{ij}|\le L$ and $\sigma_k(A)\ge aN/\sqrt{k}$ for fixed
+$0<a<L$. Given
+\[
+ Z=M+(\J-H)\circ A+w,\qquad |w_{ij}|\le\eps\le c/r,
+\]
+where $\J$ is all ones, a procedure knowing $k,r,p,a$ identifies $H$
+exactly with high probability for small enough $c$. After $s$ further
+rank truncations its root mean squared error is at most
+$C(2^{-s}+\eps)$, simultaneously for all allowed perturbations.
+At zero perturbation nuclear norm completion gives exact recovery.
+\end{thm}
+
+\begin{proof}
+Let $P_d$ denote best rank-$d$ approximation by singular value
+truncation. Throughout this section $q$ is the probability of a bad
+entry. Our preliminary estimate is
+\[
+                      P_{r+k}(Z)-P_k(Z).
+\]
+We show that its entrywise error is less than $a/3$. Write
+$W=(p\J-H)\circ A$. Conditional on the factors, $W$ has independent
+centered bounded entries. In particular $\norm W_{\op}=O(\sqrt N)$
+by the scalar Hoeffding bound on two fixed-radius sphere nets.
+
+Here is the perturbation estimate used twice. Write $Z=T+F$ with
+$\operatorname{rank}T=d$, $\sigma_d(T)\gtrsim N/\sqrt d$, and
+all rows and columns of $T,F$ of norm $O(\sqrt N)$. Put
+$\delta=\norm F_{\op}/N=o(1/\sqrt d)$.
+Let $U,V$ be orthonormal bases for the two spaces of $T$.
+Suppose rows of $FV,F^\T U$ have norm at most $\beta\sqrt N$.
+Then
+\[
+ \max_{ij}|(P_d(Z)-T)_{ij}|\lesssim \sqrt d\,\beta+d\delta.
+\]
+Indeed the top singular bases $\widehat U,\widehat V$ of $Z$ have
+orthogonal components outside the corresponding true spaces of
+operator norm $O(\sqrt d\,\delta)$ by projecting the singular vector
+equations and using Weyl's inequality. Thus replacing $V,U$ in the
+row bounds costs $O(\sqrt{Nd}\,\delta)$. For $S=Z,T$ form
+\[
+ (S\widehat V)(\widehat U^\T S\widehat V)^{-1}(\widehat U^\T S).
+\]
+These products are respectively $P_d(Z)$ and $T$, since both overlaps
+with the true bases are invertible. The inverses have norm
+$O(\sqrt d/N)$ and differ by $O(d\delta/N)$ by the inverse identity.
+Telescoping the three factors gives the assertion.
+
+First take $T=qA$, $F=M+W+w$. Here $\delta=O(1/\sqrt r)$ by
+Gaussian singular value bounds. The row and column bounds for $M$
+follow from the maximum factor norm $O(\sqrt r)$ and factor
+operator norms $O(\sqrt N)$. We may take
+$\beta=O(\sqrt{(k+\log N)/N}+\eps)$.
+Indeed conditional on $x_i$ each row of $M$ projected onto the
+fixed right space is isotropic Gaussian up to scale
+$\norm{x_i}/\sqrt r$, and similarly for columns. For $W$ apply
+Hoeffding on a half-net of size $5^k$ and union bound over rows
+and columns. Thus $P_k(Z)$ estimates $qA$ uniformly to $o(1)$.
+
+Next take $T=M+qA$, $F=W+w$. The concatenation of $X/\sqrt N$
+and a fixed orthonormal left basis of $A$ has singular values
+$1+o(1)$, since the cross block has norm
+$O((\sqrt r+\sqrt k)/\sqrt N)$ by Gaussian invariance. The same
+holds on the right. Factoring $T$ through these two concatenations
+with middle blocks $(N/\sqrt r)I_r$ and the scaled singular values
+of $A$ gives $\sigma_{r+k}(T)\gtrsim N/\sqrt r$.
+Now $\delta=O(N^{-1/2}+\eps)$ and
+$\beta=O(\sqrt{r/N}+\eps)$ by the same net argument conditional on
+the factors. The second truncation therefore costs
+$O(r/\sqrt N+r\eps)$ entrywise. This proves the claimed preliminary
+accuracy. Threshold the absolute residual at $a/2$ to identify $H$.
+
+For completeness set $\mathcal A S=H\circ S/p$ and
+$M_0=P_r(\mathcal A Z)$. Conditional on $M$ with maximum entry
+$O(\sqrt{\log N})$, the two-net bound gives
+$\norm{(\mathcal A-I)M}_{\op}=O(\sqrt{N\log N})$.
+The perturbations contribute at most $N\eps/p$ in operator norm.
+Consequently
+\[
+ \norm{M_0-M}_F=O(\sqrt{rN\log N}+\sqrt r N\eps)
+ \le (o(1)+O(c))\,\sigma_r(M).
+\]
+For the tangent space at $M$ let $P$ be its orthogonal projector.
+With high probability $\norm{P(\mathcal A-I)P}_{F\to F}\le1/16$.
+Indeed each projected coordinate matrix has squared norm $O(r/N)$
+by the two leverage bounds and the tangent projection formula
+$PS=P_X S+S P_Y-P_X S P_Y$ with column projectors $P_X,P_Y$.
+Their outer products sum to $P$, so matrix Bernstein applies with
+summand and variance bounds $O_p(r/N)$, where constants depend on $p$.
+
+Iterate $M_{s+1}=P_r(M_s+\mathcal A(Z-M_s))$.
+Write $E,E'$ for consecutive errors, $e,e'$ for their Frobenius
+norms and $\sigma=\sigma_r(M)$. Best approximation gives
+\[
+ (e')^2\le 2\langle E',(I-\mathcal A)E+\mathcal A w\rangle .
+\]
+First $e'\le C_p(e+N\eps)$. For either error,
+$\norm{(I-P)E}_F\le e^2/\sigma$ since the lower right block in
+signal coordinates equals the lower left block times the inverse
+of the leading block times the upper right block when $e<\sigma/2$
+(the inverse has norm at most $2/\sigma$).
+Splitting both errors into tangent and normal parts thus gives
+\[
+ e'\le e/8+C_p(e+e')e/\sigma+2N\eps/p.
+\]
+For $e/\sigma$ sufficiently small the crude estimate makes the
+right side at most $e/2+2N\eps/p$, since $N\eps/\sigma=o(1)$.
+Choose $c$ sufficiently small for induction. Exact completion at
+zero noise follows as before from \cite{completion}.
+\end{proof}
+
+\clearpage
+\section{Fixed rank. Model and results}\label{fixedstart}
+
+Write $M_{ij}=x_i^\T y_j$ for $1\le i,j\le N$. All $2N$ factors are
+independent in the unit ball $\B^r$ of fixed dimension $r\ge1$. Their
+Lebesgue densities may differ and are bounded by a common fixed $K$.
+This includes arbitrary bounded deterministic factors perturbed
+independently in balls of fixed positive radius, after rescaling.
+A bipartite graph $G$ records the observations and $H\subseteq G$ records
+the hidden clean edges. On $G$ we receive
+\[
+     Z_{ij}=M_{ij}+e_{ij}+w_{ij},\qquad
+     e|_H=0,\qquad |w_{ij}|\le\eps .
+\]
+The joint law of $(G,H,e)$ is independent of the factors. In particular,
+$e$ may be deterministic given the two graphs. It may be unbounded and
+may vanish outside $H$. The perturbations $w$ may depend on everything.
+The decoder knows the sampling parameters, $K$, $r$ and a positive tolerance
+$\eps$. It sees $G$ and $Z$, with no trusted coordinates or labels.
+
+In both random models below each edge of $G$ belongs to $H$ independently
+with fixed probability $0<p<1$. Put $\lambda=-\log(1-p)$ and fix
+$0<\delta<1$. All logarithms are natural. In the independent model each
+possible edge is sampled independently with probability $D/N$. In the
+regular model $G$ is uniform among simple $D$-regular bipartite graphs.
+The first-order thresholds are
+\[
+  \begin{array}{lcc}
+    \toprule
+    \text{Sampling} & D_* & \text{Number of readings at threshold}\\
+    \midrule
+    \text{Independent} & \log N/p & N\log N/p\\
+    \text{Regular} & \log N/\lambda & N\log N/\lambda\\
+    \bottomrule
+  \end{array}
+\]
+
+\begin{thm}\label{main}
+At $D=\lceil(1+\delta)D_*\rceil$ in either model, one can compute
+bounded factors with product $\widehat M$ such that
+\begin{equation}\label{risk}
+  \frac{\norm{\widehat M-M}_F}{N}\le C\eps,\qquad
+  \norm{\widehat M-M}_{\max}\le \eps\exp(C\log N/\log\log N).
+\end{equation}
+For each allowed joint law of graphs and offsets, with probability
+$1-o(1)$ the guarantee holds simultaneously for all $\eps>0$ and
+all allowed $w$. The failure bound is uniform over laws. The event
+itself may depend on the gross offsets. The decoder takes
+polynomially many real operations in $N$ and $1+\log^+(1/\eps)$.
+Constants may depend on $K,r,p,\delta$.
+
+For $1/\eps$ at most polynomial in $N$, a randomized implementation
+uses $N\,\mathrm{polylog}(N)$ operations to return the factors.
+On the same success event, for each input fixed before the decoder's
+private random bits, the additional failure probability is at most
+$N^{-2}$. The proof constants are prohibitive.
+
+At $D\le(1-\delta)D_*$, even with $H$ disclosed, no estimator attains
+sufficiently small constant maximum error with probability bounded away
+from zero for all allowed offsets. The same holds for normalized
+Frobenius error below $c/\sqrt N$. This already holds for uniform factors with $w=0$ and
+independent uniform gross offsets on $[1,2]$ outside $H$.
+\end{thm}
+
+The lower bound for regular sampling holds for \emph{every} predetermined
+graph of the same or smaller total cost. Thus balancing the number of
+readings changes the leading constant. The lower bound for mean square
+error addresses uniform linear stability. It does not imply impossibility
+of consistency in that metric at a fixed noise scale. The upper bound
+applies to exact readings at any requested positive accuracy. It gives
+neither finite-step symbolic recovery at zero tolerance nor a sharp
+maximum-error multiplier. The constants in the construction are large.
+
+\paragraph{Where the assumptions enter.}
+Independence of the gross offsets permits a partition chosen before the
+factors are drawn. The factors have a density, so a nonzero polynomial
+cannot vanish on a positive fraction of their law. The prescribed rank
+matters to the proof. With a common offset $a$ on all bad entries,
+$M+a\J$ has rank at most $r+1$ and fits all those readings exactly when
+$w=0$. Agreement counts without a rank restriction can be misleading.
+
+\section{A deterministic condition on the two graphs}
+
+Write $A,F$ for the biadjacency matrices of $G,H$, respectively, and
+$\J=\one\one^\T$. The proof uses only the following conditions, for fixed
+positive $c_0,\alpha,L$, with $0<\alpha<1$ and $L\ge1$:
+\begin{gather}
+ D\ge c_0\log N,\quad D\le N,\quad
+ \max_v\deg_G(v)\le LD,\quad \min_v\deg_H(v)\ge\alpha D,
+ \label{degrees}\\
+ \norm{A/D-\J/N}_{\op}+\norm{F/D-p\J/N}_{\op}
+   \le L/\sqrt D. \label{spectral}
+\end{gather}
+\begin{thm}[Fixed hidden graph]\label{fixed}
+For each fixed $(G,H,e)$ satisfying \eqref{degrees}--\eqref{spectral}
+and $e|_H=0$, with probability $1-o(1)$ over the factors, the upper
+conclusion of Theorem~\ref{main} holds simultaneously for all positive
+tolerances and bounded perturbations. The failure bound is uniform over
+such triples. The decoder needs only the graph parameters
+$c_0,\alpha,L,D$, a positive lower bound on $p$, and $r,K$ in addition
+to the readings, observation locations and tolerance. Here constants
+depend on $K,r,c_0,\alpha,L$ and that lower bound in place of
+the random sampling parameters.
+\end{thm}
+The algorithm uses the lower bound on $p$ only to control the transfer
+of clean product discrepancies in Section~\ref{refine}. In random
+sampling one still needs appropriate degree bounds or sufficient
+information to choose them. A conservative design can use a guaranteed
+lower bound on the clean probability throughout.
+
+\begin{cor}[Locating gross errors]\label{flag}
+Let $B_N=\exp(C\log N/\log\log N)$ be the maximum-error multiplier in
+\eqref{risk}. Flag an observed edge if
+$|Z_{ij}-\widehat M_{ij}|>(1+B_N)\eps$.
+On the same event no edge with zero gross offset is flagged and all
+edges with $|e_{ij}|>2(1+B_N)\eps$ are flagged.
+\end{cor}
+This follows by two triangle inequalities. Arbitrarily small gross
+offsets need not be detectable. For an arithmetic implementation one
+may use the multiplier $\max\{1/c_*,4S A_*^\ell/c_*\}$ from the tail
+bound below, using $1/c_*$ alone on the large-tolerance branch.
+
+\paragraph{Verification for random sampling.}
+
+In independent sampling the clean degree has law
+$\mathrm{Bin}(N,pD/N)$. Its lower tail at $\alpha D$ is bounded by
+$\exp[-D(p-\alpha+\alpha\log(\alpha/p))]$ for $\alpha<p$.
+In regular sampling the exponent is $D\,\mathrm{KL}(\alpha\|p)$, where
+$\mathrm{KL}$ denotes binary relative entropy. The rate constants tend
+to $p$ and $\lambda$, respectively, as $\alpha\downarrow0$. Take
+$\alpha$ small enough to union bound over $2N$ vertices. Upper degrees
+follow by the usual upper tail or regularity.
+
+For independent sampling, apply the bounded-entry norm bound
+of Bandeira and van Handel \cite[Corollary 3.12 and Remark 3.13]{bvh}
+to the symmetric dilations of $A-\avg A$ and $F-\avg F$.
+The largest row variance sum is $O(D)$, the entry bound is one, and
+$\sqrt{\log N}=O(\sqrt D)$. For regular sampling use
+Zhu \cite[Theorem 1.1]{zhu} for $A$ and apply the same bounded-entry
+estimate to $F-pA$ conditional on $A$. These give \eqref{spectral}
+with probability tending to one.
+
+We use the following consequence repeatedly. If a set of $bN$ vertices
+on one side has $b<c/2$, the fraction on the opposite side having at
+least $cD$ neighbors in that set is at most
+\begin{equation}\label{expand}
+       \frac{4L^2 b}{c^2 D}.
+\end{equation}
+Indeed, apply $A/D-\J/N$ or its transpose to the indicator. The conclusion
+is simultaneous for all sets, even ones chosen using the observations.
+
+\section{A local fit with imperfect neighbors}\label{local}
+
+A frame is an invertible $r$ by $r$ matrix $T$. The corresponding true
+factors are $Tx_i$ and $T^{-\T}y_j$, and their products do not change.
+Say the frame is bounded by $R$ if both operator norms are at most $R$.
+In this section fix $R\ge1$. All constants may depend on this bound.
+
+\begin{lem}\label{locallemma}
+There is a constant $c\in(0,\alpha/8)$ and a simultaneous event of
+probability $1-o(1)$ with the following property. Take any frame bounded
+by $R$, and any estimates at the neighbors of a vertex. Let $q$ be the
+$\lceil cD\rceil$-th largest Euclidean error of these estimates relative
+to the frame. A local fit in the ball of radius $R+1$ has error at most
+$C_0(\eps+q)$ in the same frame. The procedure uses only readings and
+neighbor estimates and works on either side.
+\end{lem}
+
+\begin{proof}
+Fix a row and condition on the graphs and offsets. We need two events
+for its true column neighbors. For every fixed $s>0$ small enough, every
+subset of at least $sD$ of these neighbors contains $r$ vectors with
+least singular value bounded below by a constant. Indeed, a slab
+$|v^\T y|\le t$ with unit normal has probability at most $C_Kt$,
+uniformly. Cover unit normals by a $t$-net, double the width and union
+bound over at most $2^{LD}$ subsets. The probability of failure is at
+most $C_t 2^{LD}(2C_Kt)^{sD}$. If no such slab contains the subset,
+choose one point at a time away from the span of the previous ones.
+The successive distances lower bound the determinant, while all norms
+are bounded. Take $s=\alpha/8$.
+
+Second, simultaneously for every $z\in\R^r$ and $u\ge0$,
+\begin{equation}\label{refit}
+ \#\{j\sim i: |z^\T y_j-e_{ij}|\le u\}\ge sD
+       \quad\Longrightarrow\quad \norm z\le C_1 u.
+\end{equation}
+For a proposed witnessing subset take $E$ the maximum absolute offset
+there, put $a_j=e_{ij}/E$ (zero if $E=0$), and suppose
+$\norm z>C_1u$. Then for $v=z/\norm z$ and $t=E/\norm z\le2$,
+all $|v^\T y_j-ta_j|\le1/C_1$. A fixed $1/C_1$-net of the unit sphere
+and $[0,2]$ increases this tolerance to at most $3/C_1$.
+The same slab bound, now with arbitrary centers, gives failure at most
+$C_{C_1}2^{LD}(3C_K/C_1)^{sD}$. Both rates can beat $\exp(-aD)$
+for any prescribed $a$, by taking the width small and $C_1$ large.
+Since $D\ge c_0\log N$, union bound over both sides. This gives an event
+before the choice of estimates, frames, precision or perturbations.
+
+Compute the fit by enumerating $r$ neighboring estimates at a time,
+solving their linear equations when nonsingular, projecting the solution
+onto the ball of radius $R+1$, and including zero. Minimize the
+$\lceil\alpha D/2\rceil$-th smallest absolute residual over this list.
+Fewer than $cD$ neighbors have error strictly above $q$. For small
+$\eps+q$, the first event gives a well-conditioned clean tuple among
+the others, also after the change of frame and perturbation. Its solution
+has error $O(\eps+q)$ by the inverse bound, hence residual $O(\eps+q)$
+on every such clean edge. The winner therefore has this residual on
+at least $\lceil\alpha D/2\rceil$ edges. After removing poor references
+at least $sD$ remain. Replacing estimates by true framed factors and
+removing $w$ costs $O(\eps+q)$ because the winner is bounded.
+Apply \eqref{refit} with $z=T^{-1}\widehat x_i-x_i$ for this candidate
+$\widehat x_i$. Large $\eps+q$ is covered by boundedness. The column
+proof exchanges the roles of the two sides.
+\end{proof}
+
+We will apply this lemma synchronously, using the previous estimates
+on both sides. If at most a fraction $b<c/2$ on each side have error
+above $h\ge\eps$, \eqref{expand} shows that all but $O(bN/D)$ centers
+per side have error at most $2C_0h$. This observation is what allows
+the number of exceptional vertices to remain controlled during refinement.
+
+\section{Compression of scores on a sparse graph}\label{compression}
+
+Write $P=A/D$. We use a simple spectral form of sparse regularity.
+Similar cut approximation and optimization results are developed in
+\cite{ccf}. We include an argument for this particular hypothesis.
+
+\begin{lem}\label{compress}
+Given fixed $k$ and $\eta>0$, suppose $|W_\ell|\le P$ entrywise for
+$1\le\ell\le k$. There are common row and column partitions into at
+most a constant number of cells, independent of $N$, such that for
+each matrix its block averages $\overline W_\ell$ satisfy
+\[
+       \norm{W_\ell-\overline W_\ell}_{\op}\le\eta .
+\]
+The partitions can be obtained in polynomially many real operations.
+\end{lem}
+
+\begin{proof}
+We give an elementary construction avoiding exact eigenvalue
+computations. Consider one matrix $W$. We have
+$\norm W_{\op}\le\norm P_{\op}\le2$ for large $N$. Let $0<t<1$
+be a small fixed multiple of $\min(\eta,1)$. Build orthonormal
+left directions with projector $Q$, initially zero. Form $B=(I-Q)W$.
+If $\norm B_{\op}>t$, one can find a unit vector $v$ with
+$\norm{Bv}>t/2$ as follows. Normalize each nonzero
+$(B^\T B)^m e_i$ for standard basis vectors $e_i$, with
+$m=\lceil 2\log_2(2N)\rceil$. Some $e_i$ has component at least
+$1/\sqrt N$ in a top right singular direction. Relative to this
+component the part with singular values below $\norm B_{\op}/\sqrt2$
+then has norm at most $\sqrt N\,2^{-m}$. Thus a successful vector is
+found whenever the norm exceeds $t$. If none is found, stop. Otherwise
+adjoin $u=Bv/\norm{Bv}$ to the left directions. Apply the same procedure
+to $W^\T$ for right directions.
+
+Here is why the number of steps is bounded. For every unit vector $v$,
+\[
+ |Wv|\le P|v|\le \one/\sqrt N + \big|(P-\J/N)\,|v|\big|,
+\]
+where the last term means the coordinatewise modulus of
+$(P-\J/N)$ applied to the vector $|v|$, taken after multiplication.
+It has Euclidean norm $o(1)$. Thus $Wv$ is within $o(1)$ in Euclidean
+norm of a vector bounded entrywise by $1/\sqrt N$. By induction, for
+any fixed number $l$ of steps, every selected $u_i$ is within $o(1)$
+of a vector bounded by $C_{l,t}/\sqrt N$: subtract the previous
+directions with coefficients at most two and divide by at least $t/2$.
+This reasoning also applies to $W^\T u_i$ without the induction.
+
+If $l$ steps occur, clip and quantize all these $u_i,W^\T u_i$ to a
+fine fixed mesh divided by $\sqrt N$, and group coordinates by their
+quantized values. With $U,V$ the projections onto the respective
+cell-constant subspaces, $\norm{VW^\T Uu_i}\ge t/4$, since
+$\norm{W^\T u_i}\ge u_i^\T Wv_i>t/2$. But
+\[
+  l t^2/16\le \norm{UWV}_F^2\le\norm{UPV}_F^2\le(1+o(1))^2 .
+\]
+The first inequality uses orthonormality, the second uses domination
+of block averages, and the last uses \eqref{spectral} on fixed-rank
+subspaces. Taking $l>32/t^2$ gives a contradiction. The numbers of
+cells here may depend on $l,t$, both fixed before $N$ grows.
+
+Finally quantize the bounded lists of left and right directions from
+all $k$ matrices to common partitions. Their projections $U,V$ preserve
+each direction to any fixed accuracy for large $N$. For each matrix,
+$\norm{(I-U)W}_{\op}\le t+2\norm{(I-U)Q}_{\op}\le 2t$
+by choosing this accuracy sufficiently small. The analogous right bound
+gives $\norm{W-UWV}_{\op}\le4t$. Block averaging is $UWV$.
+Clipping and rounding use comparisons against fixed grids after
+rescaling by $\sqrt N$. Integer loop bounds involving logarithms
+can be set by repeated doubling.
+\end{proof}
+
+\begin{cor}\label{opt}
+With at most $k$ labels per vertex and arbitrary scores in $[0,1]$
+depending on an edge and its two endpoint labels, total score can be
+maximized to additive $\xi ND$ in polynomial time for fixed $k,\xi>0$.
+\end{cor}
+
+\begin{proof}
+Pad each list by repeated labels. For each ordered label pair divide its
+score matrix by $D$, using zero on nonedges. Apply Lemma~\ref{compress}
+with $\eta<\xi/(2k^2)$. The change of any normalized score is at most
+$k^2\eta N$, by testing the matrices on indicator vectors.
+For block averages the score depends only on label counts in each cell.
+Enumerate these counts and realize the maximizing counts in any order.
+If there are at most $m_0$ cells per side, this takes at most
+$(N+1)^{2k m_0}$ count arrays. The constants are independent of precision.
+
+For score optimization the polynomial exponent can be taken
+independent of the parameters. Use $\eta<\xi/(4k^2)$, and in each cell of size $n'$ round
+down the first $k-1$ counts to multiples of
+$\max(1,\lfloor\gamma n'\rfloor)$, assigning the remainder to the last
+label. This gives a constant number of count choices per cell. There
+is a rounding of an optimum changing at most $k\gamma N$ vertices per
+side, since a step of one changes nothing. Its original score loss is
+at most $2Lk\gamma ND$ by maximum degree. Take $\gamma<\xi/(4Lk)$
+and apply the two compression error bounds as before. Thus one
+compression takes $O(N^2 D\log N)$ operations, by applying each power
+to each basis vector separately, using sparse matrix products and
+fixed-rank projections. The local tuple search costs $O(N D^{r+2})$
+per round including residual sorting, or less. All constants can still
+be prohibitively large.
+\end{proof}
+
+\section{An obstruction to fitting many large offsets}\label{nogain}
+
+This is the part that uses randomness of the factors beyond the local
+conditioning estimates. We compare candidates at distance $O(h)$ with
+gross errors at the same scale. A dyadic scale means $h=2^{-m}$ for
+an integer $m\ge0$.
+
+\begin{lem}\label{gain}
+Fix $B,a,\zeta>0$. There exists $\theta>0$ such that with probability
+$1-o(1)$, simultaneously for all dyadic scales $h$ and \emph{all}
+vectors $u_i,v_j$ of norm at most $B$, fewer than $\zeta ND$ edges of
+$G$ satisfy both
+\begin{align}
+ |e_{ij}|&\ge ah, \nonumber\\
+ |(x_i+h u_i)^\T(y_j+h v_j)-x_i^\T y_j-e_{ij}|&\le \theta h.
+ \label{fit}
+\end{align}
+The displacements may depend on every factor and observation.
+\end{lem}
+
+\begin{proof}
+We can take $\zeta<1$ and $\theta<1$. Put $B'=2B+B^2+1$. Only
+$ah\le|e_{ij}|\le B'h$ contributes. The case $a>B'$ is immediate.
+A nonzero offset belongs to at most $2+\log_2(B'/a)$ such bands.
+Since there are at most $LND$ edges, only a constant number of scales
+can have at least $\zeta ND$ edges in their bands. They are determined
+before the factors are drawn.
+
+\paragraph{A small square.}
+Put $s=r+1$. For real $s$ by $r$ matrices $X,Y$ with rows in the
+unit ball and a real $s$ by $s$ matrix $E$, let
+\[
+       f_{h,E}(X,Y)=h^{-1}\det(XY^\T+hE).
+\]
+It is polynomial, including at $h=0$ by cancellation of the constant
+term in $h$. Its part of degree $2r$ in the factors is
+\[
+     \sum_{i,j=1}^s (-1)^{i+j}E_{ij}
+          \det X_{\widehat i}\det Y_{\widehat j},
+\]
+where a hat deletes a row. These products are linearly independent since
+their multidegrees in the row variables distinguish the omitted pair.
+Thus $f_{h,E}$ is nonzero as a polynomial whenever $E\ne0$.
+For independent factor rows with any densities bounded by $K$,
+\begin{equation}\label{det}
+ \sup_{0\le h\le1,\ a\le|E_{ij}|\le B'}
+       \Pr\{|f_{h,E}(X,Y)|\le t\}\longrightarrow0
+       \quad(t\downarrow0),
+\end{equation}
+uniformly in the row laws. Indeed bound by $K^{2s}$ times Lebesgue
+volume on the product of balls. Any converging parameter subsequence
+has a nonzero limit polynomial with null zero set, so dominated
+convergence applies. If $XY^\T+hE$ lies entrywise within $3\theta h$
+of a rank at most $r$ matrix, the absolute polynomial value is at most
+$C_2\theta$ by the determinant expansion on bounded entries.
+Choose $\theta$ so that \eqref{det} at $C_2\theta$ is below
+$(\zeta/2)^{s^2}$. We next show why this square is relevant even when
+there are no such squares in the observation graph.
+
+\paragraph{Compression before exposure.}
+Fix one of the relevant scales. Color band edges by rounding $e_{ij}/h$
+to a finite mesh in $[-B',-a]\cup[a,B']$, with centers in this set.
+Give all other edges a null color. Use finite meshes also for a true
+factor and a displacement, with representatives in their respective
+balls. Make these meshes so fine that replacing all arguments in
+\[
+             u^\T y+x^\T v+h u^\T v-e_{ij}/h
+\]
+by their representatives changes the expression by at most $\theta$.
+Use Lemma~\ref{compress} on every color adjacency divided by $D$,
+including the null color. The resulting partitions depend only on the
+graphs, offsets and scale. For any assignment of factor and displacement
+bins to the vertices, the number of non-null edges passing the binned
+test at tolerance $2\theta$, divided by $ND$, changes by at most
+$\zeta/8$ upon block averaging. Indeed each color and pair of endpoint
+labels contributes a rectangle sum, with normalized change at most
+$\eta$. Choose $\eta$ smaller than $\zeta/8$ divided by the fixed
+number of such terms.
+
+\paragraph{A dense experiment.}
+Discard cells of size less than $\rho N$ on each side. With the number
+of cells fixed, take $\rho$ so small that deleted incident edges cost
+at most $\zeta ND/8$ by \eqref{degrees}. For retained cells $I,J$ let
+$n_{IJ}$ be their edge count. By \eqref{spectral},
+\[
+     n_{IJ}/(ND)= (|I|/N)(|J|/N)+o(1)
+\]
+uniformly for these cells, and $n_{IJ}>0$ for large $N$. In either
+partition, the empirical true-factor bin frequencies in each retained
+cell differ in total variation by $o(1)$ from those of the mixture
+of its vertex laws with equal weights, with probability $1-o(1)$.
+This follows by bounded independent concentration for the fixed
+bins and cells, before choosing any displacements. Union bound over
+the bounded number of relevant scales.
+
+On this event suppose the conclusion fails for some displacements.
+Draw a row cell and a column cell independently by their sizes divided
+by $N$, declaring a failed test for any discarded cell. In each retained
+cell draw a new factor from its mixture law and choose a displacement
+bin according to the empirical conditional frequencies in the cell
+given the factor bin. Use any rule on empty bins. Independently of
+these draws given the cells, choose the edge color with probabilities
+$n_{IJ,\ell}/n_{IJ}$, the observed proportions of the colors between
+the cells. The empirical frequencies in this experiment are fixed
+parameters once the original sample and the proposed displacements are
+fixed.
+
+The binned test succeeds with probability at least
+$\zeta-\zeta/8-\zeta/8-o(1)\ge\zeta/2$. To see this directly, the
+block-averaged contribution of a retained rectangle is its mass
+$n_{IJ}/(ND)$ times the expectation of the test under independent
+empirical endpoint labels and its color proportions. Replacing its mass
+by the product of cell probabilities and the endpoint laws by the
+mixture-bin construction costs $o(1)$ in total. A successful binned
+test implies the unbinned inequality at tolerance $3\theta$ for the
+fresh factors with the chosen displacement representatives and color
+center.
+
+\paragraph{Amplification and contradiction.}
+Draw $s$ independent endpoints on each side and a fresh color for each
+crossing, independently conditional on the cells. If $g(U,V)$ is the
+conditional success probability given the two endpoint records, then
+\[
+ \Pr(\text{all succeed})
+ =\avg_{U_1,\ldots,U_s}\left(\avg_V\prod_i g(U_i,V)\right)^s
+ \ \ge\ \left(\avg_V(\avg_U g(U,V))^s\right)^s
+ \ \ge\ (\zeta/2)^{s^2}.
+\]
+Condition now \emph{only} on the cells and colors. If a cell was
+discarded or a color is null, simultaneous success is impossible.
+Otherwise the fresh true rows are independent with densities bounded
+by $K$, and the matrix $E$ of centers is fixed. Simultaneous success
+places $XY^\T+hE$ within $3\theta h$ of the rank at most $r$ product
+of the displaced factors. By \eqref{det} this has probability strictly
+less than $(\zeta/2)^{s^2}$, a contradiction. No conditioning on
+displacement labels or the success event is involved in this last bound.
+\end{proof}
+
+The constants chosen by compactness are fixed for a given model.
+They can also be bounded by finite searches if desired. For example,
+in \eqref{det} cover the compact parameter boxes and factor domain
+by successively finer grids. Use a uniform derivative bound on the
+polynomial to count all factor boxes that may meet a given sublevel set
+for a parameter box. Shrinking the level and the grid size makes the
+largest such volume tend to zero by the same subsequence argument.
+This gives a finite stopping test for any prescribed positive bound.
+
+\section{One refinement step}\label{refine}
+
+Use row notation $X,Y$ for the factor matrices. On a single event of
+probability tending to one, the least singular values of both are
+at least $2\sigma\sqrt N$ for fixed $0<\sigma<1/4$. In fact the slab
+bound from Lemma~\ref{locallemma} bounds all directional second moments
+below, and the entries of the empirical second moment matrices concentrate
+by independence. Removing $o(N)$ rows leaves least singular values at
+least $\sigma\sqrt N$, uniformly by the row norm bound.
+
+\paragraph{The invariant.}
+Take $R=4/\sigma$, $S=R+1$. Use Lemma~\ref{locallemma} with this $R$,
+and fix $0<b<c/2$. After each step at scale $h$ the output vectors
+have norm at most $S$. In some frame bounded by $R$, all but $bN$
+vectors per side have error at most $h/2$. We also need the following
+stronger assertion. At any step whose input already has errors at most
+$h$ outside $bN$ exceptions on each side in such a frame, every vertex
+satisfies
+\begin{equation}\label{recursion}
+      d_{\rm new}\le C_3(h+q_{\rm old}),
+\end{equation}
+where $d_{\rm new}$ is its error in the new frame and $q_{\rm old}$ is
+the neighbor statistic in Lemma~\ref{locallemma} in the old frame.
+All constants are independent of the round. A step requires
+$\eps\le c_* h$ for a fixed small $c_*>0$.
+
+\paragraph{Centers and candidates.}
+For initialization at $h=1$ take all centers zero and use the identity
+as old frame. In subsequent steps form the local fits. By
+\eqref{expand} and Lemma~\ref{locallemma}, on sets $I,J$ of all but
+$O(N/D)$ vertices per side the centers lie within $C_4 h$ of the old
+framed truth, with $C_4=\max(1,2C_0)$. The sets are used for the proof
+only. At each center allow a fixed fine mesh of shifts of norm at most
+$(C_4+1)h$, followed by projection onto the ball of radius $S$.
+The resulting labels include a choice approximating the framed truth
+on $I,J$ to within $\nu h$, for a fixed mesh accuracy $\nu>0$.
+Every candidate on $I,J$ is within $(2C_4+1)h$ of the old framed truth.
+Undoing the frame, its displacement there is at most $Bh$ for
+$B=R(2C_4+1)$. Assign zero displacements off $I,J$ when using
+Lemma~\ref{gain}.
+
+\paragraph{Scoring rule.}
+Choose a small loss tolerance $\zeta>0$ and a large fixed integer $m$.
+Take $a_1\le1$ and recursively choose
+\[
+      0<\theta_j<a_j/4,\qquad 0<a_{j+1}<\theta_j/2,
+\]
+with Lemma~\ref{gain} valid at tolerance $2\theta_j$ and parameters
+$B,a_j,\zeta$. We may decrease $\theta_1$ further before choosing
+$a_2$. Choose $\nu,c_*$ small enough that $2S\nu+c_*\le\theta_m/2$
+and $c_*\le1$. Give a candidate pair $\tilde x_i,\tilde y_j$ score
+\[
+   m^{-1}\sum_{l=1}^m
+       \one\{|\tilde x_i^\T\tilde y_j-Z_{ij}|\le\theta_l h\}
+\]
+on the edge. Apply Corollary~\ref{opt} with $\xi=\zeta$. Denote the
+selected row matrices, before normalization, by $U,V$.
+
+Consider the competing labels within $\nu h$ of the framed truth
+on $I,J$. At level $l$ they fit every edge there with
+$|e_{ij}|\le\theta_l h/2$. Our selected labels can gain over them on
+at most $\zeta ND$ edges with $|e_{ij}|\ge a_lh$, by removing $w$
+and using Lemma~\ref{gain}. The intermediate bands
+$(\theta_l h/2,a_l h)$ are disjoint, so their average cost is at
+most $LND/m$. Edges outside $I\times J$ cost $o(ND)$ by the upper
+degree bound. Every clean edge in the rectangle missed even at the
+loosest tolerance costs one full unit relative to the competitor.
+Thus at most
+\begin{equation}\label{badmass}
+           (2\zeta+L/m+o(1))ND
+\end{equation}
+such clean edges are missed. One fixed threshold would leave an uncontrolled
+mass immediately above its boundary.
+
+\paragraph{From observed products to all products.}
+On $I\times J$ let $Z'=(UV^\T-XY^\T)/h$, and extend by zeros.
+Its entries are bounded by $C_5=2B+B^2$. All but the clean exceptions
+in \eqref{badmass} have $|Z'_{ij}|\le2\theta_1$ on $H$.
+The matrix $W$ of entrywise squares of $Z'$ has rank at most $(2r)^2$
+by expanding products of rank-one terms. Consequently
+\[
+ \left|\frac{1}{ND}\sum_{ij} F_{ij}W_{ij}
+       -\frac p{N^2}\sum_{ij}W_{ij}\right|
+ \le \frac{L}{N\sqrt D}\norm{W}_*
+ \le \frac{2rLC_5^2}{\sqrt D},
+\]
+where the nuclear norm is the sum of singular values. This deterministic
+bound holds regardless of data selection. For any prescribed $\tau>0$
+we may therefore arrange
+\begin{equation}\label{prod}
+      \norm{U_I V_J^\T-X_I Y_J^\T}_F\le \tau h N
+\end{equation}
+by making $\zeta,1/m,\theta_1$ small enough, since the squared
+normalized bound times $p$ is at most
+$4L\theta_1^2+C_5^2(2\zeta+L/m)+o(1)$.
+
+\paragraph{A frame with bounds independent of the round.}
+We give the details to control both accumulated errors and the coordinates
+of exceptional vertices. Use subscripts $I,J$ for row restrictions.
+The $r$-th singular value of $X_IY_J^\T$ is at least $\sigma^2N$.
+For $\tau\le \sigma^2/2$, \eqref{prod} implies that both $U_I,V_J$
+have least singular value at least $\sigma^2\sqrt N/(2S)$, since
+their norms are at most $S\sqrt N$. Write
+\[
+       U_I=X_I A_0+E_0,\qquad X_I^\T E_0=0
+\]
+by least squares. Project \eqref{prod} onto the complement of the
+column space of $X_I$. This gives
+$\norm{E_0}_F\le(2S/\sigma^2)\tau h\sqrt N$. Also
+$\norm{A_0}_{\op}\le S/\sigma$. For small $\tau$ the least singular
+value of $X_I A_0$ is at least $\sigma^2\sqrt N/(4S)$, so
+$\norm{A_0^{-1}}_{\op}\le4S/\sigma^2$.
+Projecting instead onto the column space gives
+$\norm{A_0 V_J^\T-Y_J^\T}_F\le\tau h\sqrt N/\sigma$. In particular
+\begin{equation}\label{frames}
+ \norm{U_I-X_I A_0}_F+\norm{V_J-Y_J A_0^{-\T}}_F
+       \le C_6\tau h\sqrt N .
+\end{equation}
+Since $U_I$ is within $(2C_4+1)h$ per row of the old framed truth
+$X_I T^\T$, we have $\norm{A_0-T^\T}_{\op}=O(h)$.
+The inverse transpose changes by $O(h)$ as well, by the inverse
+difference identity and the fixed bounds.
+
+The algorithm computes a whitening matrix $W_0$ with
+$W_0^\T(U^\T U/N)W_0=I_r$ by Cholesky factorization, using
+\emph{all} rows. If the factorization fails, return zero on that branch.
+On the event under study $W_0,W_0^{-1}$ are bounded by constants
+depending only on $S,\sigma$ from the bounds on $U_I$ and $U$.
+Replace $U,V$ by $UW_0,VW_0^{-\T}$. The new true row frame in
+row notation is $A_0W_0$. Indeed, by \eqref{frames} and boundedness
+on the $o(N)$ omitted rows,
+\[
+  \norm{UW_0-X A_0W_0}_F/\sqrt N\le C_7\tau h+o(1).
+\]
+Here the $o(1)$ need not be $o(h)$. It is used \emph{only} to bound
+the frame. Since $UW_0/\sqrt N$ has orthonormal columns, the singular
+values of $X A_0W_0/\sqrt N$ lie in $[1/2,2]$ for small $\tau$.
+Thus $A_0W_0$ has norm at most $2/\sigma$ and inverse norm at most two.
+This returns us to the same bound $R$.
+
+Finally project all output vectors onto the ball of radius $S$.
+True framed vectors are inside it. By \eqref{frames} on the retained
+sets, the fraction of errors above $h/2$ is at most $C_8\tau^2+o(1)$
+on each side. Choose $\tau$ so this is below $b$. For \emph{every}
+vertex after initialization, its center had error $O(\eps+q_{\rm old})$
+in the old frame. At initialization its center had error at most $h=1$.
+Its shift and the change from $T^\T$ to $A_0$ each cost $O(h)$,
+before whitening. Both projections are nonexpansive relative to the
+applicable in-ball truth (use the old frame at the first projection).
+Whitening costs a bounded factor. This proves \eqref{recursion}.
+
+\paragraph{Order of choices.}
+Choose the graph and covariance bounds, then $R,S$, the local constants,
+$b,B$, and $\tau$. Next choose $\zeta,m,\theta_1$ and the remaining
+bands as above, applying Lemma~\ref{gain} with fixed parameters at
+each choice. Finally select the mesh and $c_*$, followed by the score
+compression accuracy. No constant depends on the number of rounds.
+All random events were established for arbitrary assignments at every
+needed scale.
+
+\section{Completion of the upper bound}
+
+For $\eps>c_*$ return zero, increasing constants if necessary.
+Otherwise run the step at $h=1,1/2,\ldots,h_*$, ending at the
+smallest dyadic scale at least $\eps/c_*$. Thus
+$h_*<2\eps/c_*$. The output invariant supplies the input assumption
+at the next scale. Repeat the step at $h_*$ a further $\ell$ times.
+Let $A_*>1+2C_3$ and $K_*=4L^2/c^2$. After $t$ extra steps, for
+every $0\le j\le t$, the fraction on each side with error above
+$A_*^j h_*$ in that round's frame is at most
+\begin{equation}\label{tail}
+                  b(K_*/D)^j.
+\end{equation}
+For $j=0$ this is the invariant. For the induction, by
+\eqref{recursion} a violation at level $j\ge1$ requires at least $cD$
+neighbors violating level $j-1$ in the old frame. Apply \eqref{expand}.
+This uses no stochastic independence of successive errors.
+
+Take $\ell$ minimal with $Nb(K_*/D)^\ell<1$. For large $N$ this is
+$O(\log N/\log D+1)$. Then every error is at most $A_*^\ell h_*$.
+Moreover the mean squared factor error on either side is at most
+\[
+ h_*^2\left(1+b A_*^2\sum_{j=0}^{\ell-1}
+                        (A_*^2K_*/D)^j\right)=O(\eps^2).
+\]
+Bounded factors in the final frame give
+$|\widehat M_{ij}-M_{ij}|\le S(d_i+d_j)$, where $d_i,d_j$ are
+their final row and column errors. This proves \eqref{risk}.
+In fact the same tail argument gives $O(\eps)$ error in every fixed
+normalized finite moment norm. The number of steps is
+$O(1+\log^+(1/\eps)+\log N)$. Each step uses polynomially many
+arithmetic operations, comparisons and square roots by the tuple
+search, Lemma~\ref{compress}, Corollary~\ref{opt} and Cholesky.
+For a total algorithm on every input, return zero for
+$D\le2K_*$ or observed degrees outside $[\alpha D,LD]$.
+Cap each direction search at $\lfloor32/t^2\rfloor+1$ accepted
+directions and return zero if the cap is reached. These guards never
+fire on the proved events for sufficiently large $N$. They require
+no test of the hidden graph.
+
+\paragraph{A faster randomized implementation.}
+At $D=\Theta(\log N)$ the deterministic bound with rounded counts is
+$O(N^2\log^2 N)$ per round for fixed parameters and large $N$.
+Use adjacency lists with readings attached, accumulating block sums
+over the observed edges only. A version with fresh private randomness
+takes $N$ times a fixed power
+of $\log N$ per round at polynomially small tolerance. Here the order
+of quantifiers for the extra randomness matters. On the same good
+factor event, \emph{for each} allowed input fixed before the random
+bits, the extra failure probability is at most $N^{-2}$.
+
+Indeed, in the power search of Lemma~\ref{compress} replace the $N$
+starting vectors by independent random sign vectors. For any fixed
+top unit direction $v$ and random sign vector $g$,
+$\avg(v^\T g)^2=1$ and $\avg(v^\T g)^4\le3$.
+By Cauchy--Schwarz the probability that $|v^\T g|\ge1/2$ is at
+least $3/16$. Since $\norm g=\sqrt N$, the same power count reduces
+the relative norm of the low singular part to at most
+$2\sqrt N\,2^{-m}$ in that event. For $T$ rounds there are at most
+$C_9T$ such searches by the caps. Use $O(\log(2NT))$ starts per
+search, with the constant chosen so that the conditional failure
+probability at each search is at most $1/(C_9TN^2)$.
+Fresh draws allow a union bound under adaptive choices.
+Using rounded counts, sparse matrix products and the same local fits,
+the resulting operation count is
+\[
+ O\big(TN[D\log N\log(2NT)+D^{r+2}]\big).
+\]
+This bound is for output in factor form. Neither implementation is
+intended to be practical with the proof's mesh constants.
+
+\section{Why the thresholds are necessary}
+
+Give the decoder all column factors, the entire clean mask, and the
+offset law. Use uniform factors and independent uniform offsets in
+$[1,2]$ on the observed bad edges. Fix a ball $U$ of radius $\rho$
+centered at zero inside the factor ball. For an incident column $y$,
+the interval
+\[
+                \bigcap_{x\in U}(x^\T y+[1,2])
+\]
+has length at least $1-2\rho$. Call a row hidden if its factor is in
+$U$, it has no clean edges, and all its readings lie in the corresponding
+common intervals. Given the column factors, these events are independent
+across rows in the independent model. In a fixed design they are likewise
+independent conditional on the graph and columns. We count events before
+disclosing the mask.
+
+For independent sampling one row is hidden with probability at least
+\[
+       \rho^r\left[1-(D/N)\{p+2\rho(1-p)\}\right]^N .
+\]
+For $D\le(1-\delta)\log N/p$ and $\rho$ sufficiently small this is at
+least $\rho^r N^{-1+\delta/2}$ for large $N$. For a fixed graph with
+at most $(1-\delta)N\log N/\lambda$ edges, a positive fraction of the
+rows have degree $d_i\le(1-\delta/2)\log N/\lambda$. Each is hidden
+with probability at least
+\[
+       \rho^r[(1-p)(1-2\rho)]^{d_i}\ge\rho^r N^{-1+\delta/4}
+\]
+after decreasing $\rho$ if needed. Thus in both cases the number of
+hidden rows tends to infinity in probability.
+
+Reveal their indices and all remaining row factors. Conditional on
+this information and the data, the hidden factors are independent
+uniform draws on $U$. Indeed, the likelihood of every such row's
+readings is constant there. With high probability the column factor
+matrix has least singular value at least $\sigma\sqrt N$. For any fixed
+estimated row of entries, two hidden factors compatible with row
+Euclidean error $\le t\sqrt N$ must then be within $2t/\sigma$.
+For small fixed $t>0$, the conditional chance of this accuracy on each
+hidden row is at most $1/2$. The same holds after conditioning on
+decoder randomness. Success on all hidden rows has probability $o(1)$.
+Either maximum error $\le t$ or normalized Frobenius error
+$\le t/\sqrt N$ would imply this success. This proves the converse.
+
+\section{Counterexamples and limitations}\label{boundaries}
+
+\paragraph{A Hadamard example for the quantifiers.}
+Take $N=2^k-1$ and remove the first row and column of a normalized
+Sylvester Hadamard matrix of order $N+1$, leaving $B$. Then
+$BB^\T=(N+1)I-\J$ and the row and column sums are $-1$. Use all
+entries and take the two candidate clean masks $(\J\pm B)/2$.
+Both satisfy \eqref{degrees}--\eqref{spectral} for $D=N,p=1/2$ and
+suitable absolute constants. With symmetric factor laws the two truths
+$M$ and $-M$ have identical marginal laws. The readings $B\circ M$
+(entrywise multiplication) agree with the two truths on the two masks.
+Thus offsets chosen after seeing the factors could preclude recovery.
+Equivalently, even for fixed offsets there cannot be one common success
+event over \emph{all} offset arrays and masks. Such an event for uniform
+factors would contain both a typical draw and its row-factor reflection,
+with normalized Frobenius separation bounded below, leading to the same
+contradiction. This does not contradict a uniform probability bound
+for each fixed triple.
+
+\paragraph{A fixed signal is a different problem.}
+For two distinct fixed rank-$r$ products $M_1,M_2$ and $p\le1/2$,
+given truth $M_i$ let each bad reading independently report the other
+product's entry with probability $p/(1-p)$, and zero otherwise.
+Each observation has exactly the same law in both experiments, with
+weights $p,p,1-2p$ on the two products and zero. For each fixed signal
+this is realizable by an additive error law, and the two laws need not
+be the same. This rules out uniform recovery over all pairs of a fixed
+signal and an unknown error law. Our bounded-density hypothesis provides
+independent variation at both ends of every observation.
+
+\paragraph{Randomness on only one side can leave an ambiguity.}
+Even reveal a fixed row factor matrix $X$ of full column rank.
+For example, cycle its rows through the $r$ coordinate vectors.
+Let the independent columns $y_j$ be uniform in the ball of radius
+$1/4$ about zero, and fix a vector $b$ of length $1/2$.
+Compare the truths with column factors $y_j$ and $y_j+b$.
+Both sets of column factors have bounded densities in the unit ball.
+With $a_i=x_i^\T b$, the second matrix is $M+a\one^\T$, and the
+root mean square separation tends to $\norm b/\sqrt r>0$.
+
+For $0<p\le 1/2$, take independent clean indicators with probability
+$p$ and read all entries. In the first experiment let each bad offset
+be $a_i$ with probability $p/(1-p)$ and $2a_i$ otherwise.
+In the second use $-a_i$ with probability $p/(1-p)$ and $a_i$
+otherwise. All the draws are independent of the random factors.
+Conditional on the same underlying $Y$, both experiments give the
+product law with masses $p,p,1-2p$ at
+$M_{ij},M_{ij}+a_i,M_{ij}+2a_i$ respectively.
+Couple the readings and the estimator's randomness. A common output
+cannot approach both truths. This rules out a uniform guarantee when
+the factor densities on the random side are unknown and the other
+side can be fixed, even with that fixed side disclosed.
+
+\paragraph{Why a constant maximum-error multiplier is unavailable.}
+Consider any fixed observation graph of maximum degree $O(\log N)$,
+and take all offsets zero. Choose one row and a column at graph
+distance at least $l=\lfloor c'\log N/\log\log N\rfloor$ for small
+$c'>0$. Such a column exists by counting walks, allowing infinite
+distance. Put $s_v$ equal to distance from the row truncated at $l$.
+It is 1-Lipschitz on edges. Replace row factors by
+$\exp(t s_i)x_i$ and column factors by $\exp(-t s_j)y_j$.
+All measured products change by at most $2t$ for small $t$, yet
+the chosen pair changes by at least $c''tl$ with constant probability
+under the uniform law, for $tl$ small. The shifted joint law differs
+in total variation by $O(Ntl)$ by comparing volumes one ball at a
+time. Take $t=o(1/(Nl))$. A uniform success guarantee at tolerance
+$2t$ must therefore apply with high probability to the original and
+shifted instances together. The shifted readings are admissible for
+both, forcing a maximum-error multiplier of order at least $l$.
+The argument adapts the shifting technique of Lundelius and Lynch
+\cite{lundelius} for clock synchronization, also used in \cite{clock}. We do not know the optimal multiplier for random graphs.
+
+\paragraph{Why absolute loss alone is insufficient.}
+Return to the Gaussian scaling with independent Bernoulli clean
+indicators of probability $p$. Read all entries and use bad offsets
+$1/\sqrt r$ and no perturbation. Replace the first outer product
+in the Gaussian signal by $\J/\sqrt r$, giving another matrix of
+rank at most $r$. Its root mean squared distance from the truth is
+$(\sqrt 2+o(1))/\sqrt r$ in probability. Yet its average absolute
+residual multiplied by $\sqrt r$ converges to
+\[
+ p\,\avg|1-GG'|+(1-p)\,2/\pi
+ \le p\sqrt 2+(1-p)\,2/\pi
+\]
+for independent standard normals $G,G'$. The truth costs $1-p$
+in the limit. All averages concentrate since disjoint edges are
+independent and the summands have bounded second moments.
+Thus for $p<(1-2/\pi)/(\sqrt 2-2/\pi)\simeq0.46731$ the competitor wins with
+high probability. This comparison alone says nothing about fixed
+points of alternating regression.
+
+\section{Relation to prior work}
+
+The contrast of interest is the source of randomness. In the setting
+of principal component pursuit, Ganesh et al.\ \cite[Assumption B]{ganesh}
+use random signs to correct a high density of corruptions.
+Chen et al.\ \cite[Theorems 1 and 2]{chen} treat errors and erasures
+together. Their first guarantee imposes a constant cap on the corruption rate
+for general signs. Their second permits a corruption rate approaching
+one under independent symmetric signs. In their notation the latter
+requires $p_0(1-\tau)^2\gtrsim\mu r\log^6 N/N$, in addition to
+conditions on deterministic damage. Those results cover incoherent
+matrices and can allow growing rank, and give exact recovery under
+their hypotheses.
+
+It is important to include the sign derandomization in this comparison.
+Cand\`es et al.\ \cite[Theorem 2.3]{clmw} pass from independent signs
+at rate $2q$ to prescribed signs at rate $q$ by deleting mismatches.
+Chen et al.\ \cite[Lemma 1]{chen} give the sampled version. Combining
+this with their Theorem 2 in the purely Bernoulli setting gives
+prescribed signs for any fixed corruption rate $q<1/2$ with enough
+observations, by applying the random-sign bound at $2q$.
+This reasoning stops at one half. The regime of particular interest
+here is $p\le1/2$. Independent row and column sign flips preserve rank
+but fail to generate independent entry signs. For example, from a
+common bias their signs multiply to one around every fully biased
+four-cycle.
+
+The oblivious-noise model of d'Orsi et al.\ \cite{dorsi} is also
+relevant. Their low-rank estimation analysis uses independent symmetric
+noise entries. Here a single fixed gross offset can occur on every
+bad observation. The independence we use is between the entire
+gross array and the factors. Independent continuous variation of
+bounded factors is a substantive restriction. The independence assumption lets the auxiliary dense experiment
+keep the latent factors independent of the offset colors.
+
+
+\paragraph{Spectral preprocessing and non-Gaussian component analysis.}
+Elementwise preprocessing before a spectral step has been analyzed
+for spiked matrices in white noise \cite{feldman}. In
+Section~\ref{growing} the phase denominator is estimated separately
+in each row, and the projection comes from the clipped raw data.
+A single observation participates in both operations.
+
+The linear test in Section~\ref{stein} is an application of the
+non-Gaussian component analysis identity \cite{ngca}. Related
+approaches use spectral differences \cite{tvngca} or lattice
+structure \cite{dk}. In our case each column has a different
+deterministic shift. The relevant question is why \emph{some} test
+must detect a surplus dimension. The residual phase and the atom of
+zero offsets supply this implication collectively across rows.
+Statistical query lower bounds for moment-matching alternatives
+\cite{dkrs} do not by themselves give a lower bound for this
+matrix experiment.
+
+\section{Open questions}\label{questions}
+\begin{enumerate}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item What is the sampling threshold for linear stability when
+$r$ grows and the clean mask is Bernoulli? Theorem~\ref{box} uses a
+row quota and concerns consistency. Its converse exploits columns
+that a typical Bernoulli mask would exclude.
+\item Can the restriction $\eps\le r^{-C}$ in Theorem~\ref{stable}
+be relaxed with a constant independent of rank in the error bound?
+Can one dispense with bounded gross offsets in that theorem?
+\item Are the dependence of the rank exponent and the number of
+moments on the clean fraction necessary? A reduction would have
+to account for the residual information available to the estimator.
+\item Can the Gaussian assumption at growing rank be replaced by
+a wider family of factor laws, or by independent perturbations of
+fixed factors as at fixed rank?
+\item Can one learn an unknown finite set of offset values under
+conditions that still allow exact assignment by the path statistic?
+\item At fixed rank, what is the optimal maximum-error multiplier
+on random graphs? Can one reach the critical sampling window or
+obtain useful constants in the nearly linear implementation?
+\end{enumerate}
+
+\appendix
+\section{Sampling in the Gaussian stability argument}\label{sampled}
+\noindent\textbf{Unchecked extension for review.}
+This appendix records a proposed modification of Theorem~\ref{stable}.
+It is excluded from the claims of the main text.
+Neither the growing amplitude bound nor the sampling step here has
+had a separate proof examination.
+
+\paragraph{Proposed range.}
+Keep the clean graph and Gaussian hypotheses of Theorem~\ref{stable}.
+Choose the entire offset array and the underlying clean graph
+independently of the factors, before sampling. Independently observe
+each entry with probability $q$, using a mask $G$. Set
+$K=\max(r,B,1/q)$ and suppose
+\[
+ \log^4 N\le r,\qquad K\le N^{c},\qquad
+ \eps\le K^{-C}
+\]
+for sufficiently small $c>0$ and sufficiently large $C$ depending
+on $p$. The proposed conclusion is root mean squared error
+$O_p(\eps+\eta)$ for any positive tolerance $\eta$.
+The product of any fixed polynomial in $K$ occurring below with
+$h=N^{-1/4}+\eps$ can be made smaller than $K^{-100}$ by choosing
+the exponents last. All tensor degrees depend only on $p$.
+
+\paragraph{Projection before taking moments.}
+Use $t_j=(M+E)_{:j}/\alpha$ for the ideal unobserved columns and
+$t'_j=(G\circ Z)_{:j}/(q\alpha)$ for the actual input, with
+$\alpha=\sqrt{N/r}$. Conditional on the factors, independent
+sampling errors without $w$ have mean zero and entries bounded
+by a polynomial in $K$ before division by $\alpha$.
+Hoeffding on two fixed-radius sphere nets, followed by a
+Frobenius bound on the adaptive perturbations, gives
+\[
+ N^{-1/2}\norm{[t'_j-t_j]_{j=1}^N}_{\op}
+ \le \operatorname{poly}(K)h,\qquad
+ \max_j(\norm{t_j}+\norm{t'_j})\le\operatorname{poly}(K).
+\]
+Consequently the root mean square of $\norm{J(t'_j-t_j)}$ over
+columns is at most $\operatorname{poly}(K)h$ simultaneously for
+all orthogonal projectors $J$ of polynomial rank in $K$.
+
+Compute $Q$ and $S$ from $t'_j$. The operator distance from $Q$ to
+$Q_0=\langle tt^\T\rangle$ is at most $\operatorname{poly}(K)h$.
+Since $\tr Q_0=O(rK^2)$, comparison to the eigenvalues of $Q_0$
+above $1/4$ gives $\operatorname{rank}S=O(K^3)$. Using the crude
+entry bound for the weighted readings gives
+$\alpha\norm{Se_i}\le O(K^2)$. As before
+$\norm{(I-S)U}_F\le\operatorname{poly}(K)h$.
+
+In the test $D_{i,a,\omega}(W)$ use $S t'_j$ in the linear and tensor
+factors, the observed residual $Z_{ij}-\alpha e_i^\T Wt'_j$,
+and weights $G_{ij}/q$ in the empirical average.
+Keep the derivative term for $u\in S$. Extend the dyadic grid
+to $100K^3$. Replacing $St'_j$ by $St_j$ throughout, including in
+the correction subtracted from the reading, costs
+$\operatorname{poly}(K)h$ by the projected column bound, even
+with weights at most $1/q$. Removing $w$ in the observed residual
+has the same cost.
+
+To remove $G_{ij}/q$ from these ideal averages, condition on
+$X,Y,E$ and first use unprojected tensors $t_j^{\otimes a}$ for
+$0\le a\le m$. Apply the symmetrization argument of
+Section~\ref{stein} along each row to weights $G_{ij}/q-1$
+and phases
+\[
+ \exp\!\left(\mathrm i\omega[(M+E)_{ij}-l^\T t_j]\right),
+                  \qquad \norm l\le 100K^3 .
+\]
+The tensor norms, frequencies and contraction bounds are polynomial
+in $K$. Project onto $S$ in each tensor slot only after this uniform
+bound and contract with or insert $u$ as appropriate. This order
+allows $S$ and $W$ to depend on sampling. Thus the test operator
+differs by at most $\operatorname{poly}(K)h$ from the full ideal
+operator restricted to $S$ and projected on its output tensor slots.
+The true-space estimate follows as in \eqref{stein-pass}. The test
+for surplus dimensions contracts only with $v\in W\subseteq S$,
+so projection does not affect the contradiction.
+
+\paragraph{Iteration budget.}
+Require $\norm{(I-W)U}_F\le K^{-40}$. In the notation of
+Section~\ref{stein}, the mean of $s_i^2$ is at least $1/r$
+for an extra-dimensional $W$, and $\max s_i=O(K^2)$.
+A fraction $\Omega(K^{-5})$ of rows therefore has
+$s_i\ge1/(2\sqrt r)$. The error in the identity reconstructing
+$E$ has root mean square at most
+$O(K^{-38})+\operatorname{poly}(K)h$, so discarding rows above
+$K^{-2}$ costs a negligible fraction of these rows.
+Thus $\norm{D(W)W}_{\op}^2\gtrsim K^{-8}$ by the rank bound.
+Use cutoff $K^{-12}$ and cap the procedure at $K^5$ updates.
+The log determinant of $I+K^{12}A$ gains $\Omega(\log K)$ per
+update and remains $O(K^3\log K)$ under the cap. The trace estimate
+for the signal still ensures leakage at most $K^{-40}$.
+Projecting the weighted zero-filled data onto the terminal space
+then gives initial root mean square error at most $K^{-20}$.
+
+\paragraph{Sampled refinement.}
+Let $\mathcal T$ be the true tangent space. With high probability,
+for every $L\in\mathcal T$,
+\[
+ c_p q\norm L_F^2\le \norm{G\circ H\circ L}_F^2
+       \le\norm{G\circ L}_F^2\le C_p q\norm L_F^2 .
+\]
+Apply matrix Bernstein to the projected coordinate outer products
+with coefficients $G_{ij}-q$ or $(G_{ij}-q)H_{ij}$, conditional on
+the factors and $H$. The summand norm is $O(r/N)$ and the variance
+bound is $O(qr/N)$, as in Theorem~\ref{modes}. This gives deviation
+$o(q)$ since $qN\gg r\log N$. Use the full clean lower bound for
+the mean. The observed degrees are $O(qN)$, with at least
+$\Omega_p(qN)$ sampled clean entries per row and column.
+
+Take $\eps\le\delta\le K^{-20}$. Normalize the individual absolute
+losses by $qN$. Conditional on the masks and offsets the Gaussian
+neighborhood estimates hold as before, with $qN$ in place of $N$.
+Moving from the full absolute design error to the sampled one costs
+at most $1/q$. The column regression then has design cost
+$O_p(K^2\delta)$ and coefficient errors $O_p(K^3\delta)$.
+The row regression has design cost $O_p(K^4\delta)$ and
+coefficient errors $O_p(K^5\delta)$. Thus the aligned factor errors
+per row are $O_p(K^5\delta)$, the comparison point has maximum error
+$O_p(K^{10}\delta^2)$, and the tangent projector changes by
+$O_p(K^5\delta)=o(q)$. Both sampled quadratic bounds persist
+on the estimated tangent by the triangle inequality.
+
+Use a box of radius $K^6\delta$ and Huber threshold
+$\tau=4K^6\delta$ on the observed entries only. The lower bound
+in the comparison is now $c'_p q\norm\Delta_F^2$.
+By Cauchy--Schwarz, the upper sampled bound and the total sample
+size, the score replacement costs at most
+\[
+ C_p qN(\eps+K^{10}\delta^2)\norm\Delta_F .
+\]
+The true tangent projection of $G\circ\operatorname{clip}_\tau(E)$
+has norm $O(\tau\sqrt{qNr})$ by the Gaussian argument conditional
+on the masks and offsets. Changing the projector costs at most
+$O_p(K^5\delta)N\tau$. Dividing by $qN$ yields the proposed bound
+\[
+ \norm{Q-M}_F/N
+ \le C_p\left(\eps+K^{12}\delta^2+
+               K^6\delta\sqrt{r/(qN)}\right).
+\]
+The same halving schedule applies with a small constant times
+$qN^2\delta^2$ as the summed Huber objective tolerance.
+The uniform sampling comparison for the data-dependent tests
+and the powers in this argument require independent checking.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{bvh} A.~S. Bandeira and R. van Handel.
+\href{https://arxiv.org/abs/1408.6185}{Sharp nonasymptotic bounds on the
+norm of random matrices with independent entries}. arXiv:1408.6185.
+\bibitem{clmw} E.~J. Cand\`es, X. Li, Y. Ma and J. Wright.
+\href{https://arxiv.org/abs/0912.3599}{Robust principal component analysis?}
+arXiv:0912.3599.
+\bibitem{chen} Y. Chen, A. Jalali, S. Sanghavi and C. Caramanis.
+\href{https://arxiv.org/abs/1104.0354}{Low-rank matrix recovery from errors
+and erasures}. arXiv:1104.0354.
+\bibitem{ccf} A. Coja-Oghlan, C. Cooper and A. Frieze.
+\href{https://doi.org/10.1137/080730160}{An efficient sparse regularity
+concept}. SIAM J. Discrete Math. 23, 2000--2034.
+\bibitem{dorsi} T. d'Orsi, C.-H. Liu, R. Nasser, G. Novikov, D. Steurer
+and S. Tiegel.
+\href{https://arxiv.org/abs/2111.02966}{Consistent estimation for PCA
+and sparse regression with oblivious outliers}. arXiv:2111.02966.
+\bibitem{clock} R. Frank and J.~L. Welch.
+\href{https://arxiv.org/abs/1807.05139}{A tight lower bound for clock
+synchronization in odd-ary m-toroids}. arXiv:1807.05139.
+\bibitem{ganesh} A. Ganesh, J. Wright, X. Li, E.~J. Cand\`es and Y. Ma.
+\href{https://arxiv.org/abs/1001.2362}{Dense error correction for low-rank
+matrices via principal component pursuit}. arXiv:1001.2362.
+\bibitem{lundelius} J. Lundelius and N. Lynch.
+\href{https://groups.csail.mit.edu/tds/papers/Lynch/ic84.pdf}{An upper
+and lower bound for clock synchronization}. Information and Control 62,
+190--204 (1984).
+\bibitem{zhu} Y. Zhu.
+\href{https://arxiv.org/abs/2005.08103}{On the second eigenvalue of random
+bipartite biregular graphs}. arXiv:2005.08103.
+\bibitem{completion} Y. Chen. \href{https://arxiv.org/abs/1310.0154}{Incoherence-optimal matrix completion}. arXiv:1310.0154.
+\bibitem{ngca} G. Blanchard, M. Sugiyama, M. Kawanabe, V. Spokoiny and K.-R. M\"uller.
+\href{https://proceedings.neurips.cc/paper/2005/file/3070e6addcd702cb58de5d7897bfdae1-Paper.pdf}{Non-Gaussian component analysis: a semi-parametric framework for linear dimension reduction}. NIPS (2005).
+\bibitem{tvngca} Y. S. Tan and R. Vershynin.
+\href{https://proceedings.mlr.press/v75/tan18a.html}{Polynomial time and sample complexity for non-Gaussian component analysis: spectral methods}. COLT (2018).
+\bibitem{regob} T. d'Orsi, G. Novikov and D. Steurer.
+\href{https://arxiv.org/abs/2009.14774}{Consistent regression when oblivious outliers overwhelm}. arXiv:2009.14774.
+\bibitem{feldman} M. J. Feldman.
+\href{https://arxiv.org/abs/2311.02040}{Spectral properties of elementwise-transformed spiked matrices}. arXiv:2311.02040.
+\bibitem{dk} I. Diakonikolas and D. Kane.
+\href{https://proceedings.mlr.press/v178/diakonikolas22d.html}{Non-Gaussian component analysis via lattice basis reduction}. COLT (2022).
+\bibitem{dkrs} I. Diakonikolas, D. Kane, L. Ren and Y. Sun.
+\href{https://arxiv.org/abs/2403.04744}{SQ lower bounds for non-Gaussian component analysis with weaker assumptions}. arXiv:2403.04744.
+\end{thebibliography}
+\end{document}

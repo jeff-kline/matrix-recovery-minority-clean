@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite this work using the version information below."
+title: "Random low-rank matrices can be recovered when most entries are wrong"
+type: software
+version: "1.0.0"
+repository-code: "https://github.com/jeff-kline/matrix-recovery-minority-clean"
+authors:
+  - family-names: Kline
+    given-names: Jeffery
+license: GPL-3.0-only
+keywords:
+  - matrix completion
+  - robust principal component analysis
+  - gross errors
+  - low-rank matrices
+  - Stein's identity

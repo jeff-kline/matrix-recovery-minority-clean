@@ -1,0 +1,11 @@
+You are a process-separated cold examiner. main.tex is the full manuscript (a technical draft). There was no statement-only stage for this lane. Stage 2, proof audit. Scope: Section 13 (label boundaries, main.tex lines 1632-1722), especially the two paragraphs 'Randomness on only one side can leave an ambiguity' and 'Why absolute loss alone is insufficient': check that each construction satisfies the hypotheses it claims (bounded densities in the unit ball, independence of the offsets from the factors, clean probability p, rank at most r) and that each stated conclusion follows. Also check the Hadamard and fixed-signal paragraphs, and that Theorems 6-7 and Corollary 8 (lines 887-1002) are consistent with all four examples.. Check the load-bearing inference chain line by line, every case, the dependencies on earlier sections, the parameter and exponent bookkeeping, and that the proof proves the theorem exactly as stated (quantifiers, uniformity, what the algorithm is told). For each defect give the line numbers of main.tex, classify it as error, gap, missing hypothesis, sharpening or documentation, and say whether it threatens the stated result. Work by hand: no code execution, no web access; read only the files in this folder. Follow the cold-examiner method: probe missing hypotheses, quantifier order, uniformity of constants and of high-probability events (especially over data-dependent choices), degenerate cases, invalid algebra, convention mismatches, scope, and vacuity (check that some object satisfies all hypotheses). Your task is to find a concrete failure, not to praise or to produce a quota of objections. Failure to derive a claim is not evidence that it is false. Give your final report as your last message, in Markdown, starting exactly with the block format requested. Report format:
+STAGE: PROOF-AUDIT
+VERDICT: VERIFIED | GAP | REFUTED | INCOMPLETE
+CLAIM:
+EVIDENCE:
+COVERAGE:
+DEPENDENCIES:
+ERRATA:
+EXPOSURE:
+RESOURCES:
+VERIFIED requires a complete checked argument for the stated claim, not merely no findings. GAP names a specific unsupported step. INCOMPLETE records uncovered obligations.

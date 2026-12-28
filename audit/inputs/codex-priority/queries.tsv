@@ -1,0 +1,137 @@
+mode_or_saved_file	request
+web-1	"Reconstructing a Three-Dimensional Model" filetype:pdf Berger kleinberg leighton authors Cornell kleinq
+web-1	site:cs.cornell.edu kleinberg Reconstructing three dimensional errors berger three dimensional model kleinber papers reconstruction
+web-2	"matrix completion" sparse oblivious outliers fixed rank "sample complexity" sharp threshold recovery error arbitrary corruptions highly corrupted matrix
+web-2	2026 "robust matrix completion" "oblivious" optimal sample complexity rank unknown outliers sparse arbitrary thresholds robust PCA exact recovery
+web-2	"nonadaptive" corrupted "matrix completion" information threshold pairwise measurements outliers low rank measurements optimal log n exact recovery
+web-3	["https://www.cs.cornell.edu/home/kleinber/chrono","three-dimensional"]
+web-3	["https://people.csail.mit.edu/bab/publications/algorithms.html","arbitrary errors"]
+web-3	["https://people.csail.mit.edu/ftl/publications.htm","Reconstructing"]
+web-4	"sharp" "pairwise measurements" outlier channel exact recovery optimal random graphs synchronization sharp threshold Chen Suh Goldsmith large alphabet labels continuous adversarial outliers
+web-4	sampling complexity "outlier" "exact recovery" pairwise measurements graphs sharp constant synchronization random complete graph arbitrary error minimax
+web-4	"fixed rank" "robust matrix completion" "constant fraction" errors per observed random robust matrix completion exact O(n log n) 2026
+web-5	"graph diameter" "stability" "sensor network localization" noisy rigidity error accumulation graph distances upper lower bound measurement graph
+web-5	"error propagation" "localization" network rigidity bounded noise worst case sequential trilateration diameter error bound graph realization noisy max error
+web-5	"synchronization" "diameter" adversarial bounded noise graph stability lower bound l infinity relative measurements max error
+web-6	"oblivious" "matrix completion" "outliers" noise d’Orsi low rank robust adversarial 2026 algorithm
+web-6	"robust matrix completion" "arbitrary" fraction entries corruption dense errors optimal log n 2025 2026
+web-6	"robust matrix completion" "outliers" overwhelming many outliers adversarial fraction almost all corruptions sample complexity
+web-7	robust matrix completion random signs arbitrarily dense errors missing entries low rank Li Chen nearly all entries corrupted
+web-7	"matrix completion" "dense errors" random signs vanishing fraction entries sparse low rank exact recovery strong corruption
+web-7	"matrix completion" non-convex almost all entries corrupted oblivious noise low rank additive asymptotics arbitrary fraction inliers
+web-8	["https://arxiv.org/pdf/1001.2362","necessary"]
+web-8	["https://arxiv.org/pdf/2111.02966","symmetric"]
+web-8	["https://arxiv.org/pdf/1412.8132","fraction"]
+web-8	["https://arxiv.org/pdf/1504.01369","outlier"]
+web-9	"Low-rank Matrix Recovery from Errors and Erasures" vanishing fraction Chen arxiv
+web-9	"matrix completion" "sharp" sample complexity fixed rank 2026 exact recovery random graph low rank log n algorithm Kiraly
+web-9	"matrix completion" sharp threshold rank random graph soluble conjecture Mausberg 2026 efficient algorithm
+web-10	["https://arxiv.org/pdf/2111.02966","independent"]
+web-10	["https://arxiv.org/pdf/1104.0354","random signs"]
+web-10	["https://arxiv.org/pdf/2111.02966","open question"]
+web-11	"matrix completion" "oblivious" robust low-rank heavy contamination 2026 corruptions dOrsi asymmetric noise independent random signs estimator symmetry nearly all
+web-11	"robust PCA" "oblivious" asymmetric noise random signs not necessary arbitrary fraction corrupted 2026 matrix
+web-11	"matrix completion" "arbitrary fraction" corrupted entries "random signs" Zhang convex 2025 2026
+web-12	["https://arxiv.org/pdf/2601.07355","fraction"]
+web-12	["https://arxiv.org/pdf/2505.12919","fraction"]
+web-12	["https://arxiv.org/pdf/1606.07315","fraction"]
+web-12	["https://arxiv.org/pdf/1104.0354","Theorem 2"]
+web-13	Frieze Kannan sparse graph regularity cut norm algorithms CSP maximize graph partition problems low threshold BCCZ regularity theorem low rank spectral approximation
+web-13	Bandeira van Handel random matrix entries spectral norm bounded log n rectangular independent Bernoulli adjacency concentration theorem operator Feige Ofek
+web-14	["https://arxiv.org/pdf/1408.6185","Corollary 3.12"]
+web-14	["https://arxiv.org/pdf/1408.6185","Corollary 3.6"]
+web-15	"spectral gap" random bipartite biregular graph grows log n second singular value Zhu random graph nontrivial Landon Yau
+web-16	["https://arxiv.org/pdf/2005.08103","Theorem 1.1"]
+web-17	sparse constraints maximization regularity lemma Max CSP samples sparse graphs cut norm upper regular Frieze Kannan efficient approximation Coja Oghlan Gerke
+web-18	["https://www.mpi-inf.mpg.de/fileadmin/inf/d1/teaching/summer19/tkds/Lec02.pdf","diameter"]
+web-18	["https://arxiv.org/pdf/1807.05139","shifting"]
+web-18	["https://www.math.cmu.edu/~af1p/Texfiles/sparsereg.pdf","maximum"]
+web-18	["https://arxiv.org/pdf/1104.0354","Theorem 1"]
+web-19	https://arxiv.org/abs/1807.05139
+web-19	https://www.math.cmu.edu/~af1p/Texfiles/sparsereg.pdf
+web-19	https://arxiv.org/abs/1104.0354
+web-19	https://arxiv.org/abs/2111.02966
+web-19	https://arxiv.org/abs/1001.2362
+web-20	https://wrap.warwick.ac.uk/id/eprint/43226/1/WRAP_Coja-Oghlan_sparsreg.pdf
+web-20	https://www.research.ed.ac.uk/en/publications/an-efficient-sparse-regularity-concept/
+web-20	https://arxiv.org/abs/2005.08103
+web-20	https://arxiv.org/abs/1408.6185
+web-21	"matrix completion" "sharp" threshold robust recovery partially observed random errors sparse stable completion sample complexity computational efficient 2026 fixed-rank random latent factors
+web-21	"low rank" "oblivious outliers" matrix recovery adversarial corruption signs dOrsi non-symmetric sparse low rank robust polynomial
+web-21	"robust PCA" "oblivious" noise 2026 symmetry adversarial dense noise arbitrary signs random low rank vanishing
+web-22	"oblivious outliers" "matrix" majority d'Orsi heavy-tailed noise without symmetry sparse PCA 2025 2026 "symmetry" non-symmetric
+web-22	"oblivious" "low-rank" matrix completion adversarial outliers d'orsi asymmetric noise arbitrary rank nearly all observations corruption factor robust "asymmetric"
+web-23	"smoothed analysis" "robust PCA" low rank arbitrary sparse matrices errors corruptions exact recovery smoothed signal factors
+web-23	"smoothed analysis" "robust matrix completion" perturbations rank corruptions majority theoretical adversarial low-rank matrix masked signals
+web-23	"robust matrix completion" "random signs" fraction greater than half low rank outliers computational arbitrary signs 2026
+web-24	"Compressed Sensing and Matrix Completion with Constant Proportion of Corruptions" signs constant fraction
+web-24	"robust bilinear factorization" "grossly corrupted" observations theory rank outliers
+web-24	"matrix completion" "oblivious contamination" matrix factorization "oblivious corruptions" low rank PCA regression
+web-25	["https://arxiv.org/pdf/1104.1041","Theorem 1.3"]
+web-25	["https://www.cse.cuhk.edu.hk/~jcheng/papers/rbf_is15.pdf","Theorem"]
+web-25	["https://arxiv.org/pdf/2505.12919","Theorem 1"]
+web-25	["https://arxiv.org/pdf/2601.07355","Theorem 1"]
+web-26	["https://arxiv.org/pdf/0912.3599","Theorem 2.3"]
+web-26	["https://arxiv.org/pdf/1104.0354","Lemma 1. Suppose"]
+web-26	["https://arxiv.org/pdf/2111.02966","inliers is large"]
+web-27	"Robust principal component analysis with non-sparse errors" symmetric noise errors theorem robust matrix missing rank
+web-27	"smoothed" "oblivious" sparse "PCA" "corruptions" matrices fixed independent arbitrary errors rank smoothed analysis matrix completion efficient
+web-27	"Matrix completion" "majority" corrupted observed entries arbitrarily sparse outliers random latent factors robust random sign efficient
+web-28	["https://arxiv.org/pdf/1902.08735","median"]
+web-28	["https://arxiv.org/pdf/2010.12181","adversaries"]
+web-28	["https://arxiv.org/pdf/1504.01369","finite alphabet"]
+hex-control	https://hexagonmath.org/api/v1/works?q=matrix%20recovery&limit=20
+ai-control	https://aixiv.online/api/v1/papers?q=Hadamard&limit=10
+oa-control	https://api.openalex.org/works?search=Low-rank%20matrix%20recovery%20from%20errors%20and%20erasures&per_page=4&select=id,title,doi,cited_by_count
+arx-control	https://export.arxiv.org/api/query?search_query=ti:%22matrix%20completion%22&max_results=5
+zen-control	https://zenodo.org/api/records/25587756
+hex-control2	https://hexagonmath.org/api/v1/works?q=Hadamard&limit=100
+hex-robust-matrix-completion	https://hexagonmath.org/api/v1/works?q=robust%20matrix%20completion&limit=50
+hex-robust-PCA	https://hexagonmath.org/api/v1/works?q=robust%20PCA&limit=50
+hex-low-rank-matrix	https://hexagonmath.org/api/v1/works?q=low%20rank%20matrix&limit=50
+hex-oblivious-outliers	https://hexagonmath.org/api/v1/works?q=oblivious%20outliers&limit=50
+ai-robust-matrix-completion	https://aixiv.online/api/v1/papers?q=robust%20matrix%20completion&limit=50
+ai-robust-PCA	https://aixiv.online/api/v1/papers?q=robust%20PCA&limit=50
+ai-low-rank-matrix	https://aixiv.online/api/v1/papers?q=low%20rank%20matrix&limit=50
+ai-oblivious-outliers	https://aixiv.online/api/v1/papers?q=oblivious%20outliers&limit=50
+arx-robust	https://export.arxiv.org/api/query?search_query=ti:%22robust%20matrix%20completion%22&sortBy=submittedDate&sortOrder=descending&max_results=50
+oa-forward	https://api.openalex.org/works?filter=cites:W2158121106%7CW2963155938&per_page=150&select=id,title,doi,publication_year&sort=publication_date:desc
+zen-robust	https://zenodo.org/api/records?q=title:%22robust%20matrix%20completion%22&sort=mostrecent&size=15
+chen.pdf	https://arxiv.org/pdf/1104.0354
+dorsi.pdf	https://arxiv.org/pdf/2111.02966
+ganesh.pdf	https://arxiv.org/pdf/1001.2362
+hex-matrix100	https://hexagonmath.org/api/v1/works?q=matrix%20completion&limit=100
+hex-robust100	https://hexagonmath.org/api/v1/works?q=robust&limit=100
+hex-outlier	https://hexagonmath.org/api/v1/works?q=outliers&limit=100
+oa-dorsi	https://api.openalex.org/works?search=Consistent%20Estimation%20for%20PCA%20and%20Sparse%20Regression%20with%20Oblivious%20Outliers&per_page=5&select=id,title,doi,cited_by_count
+oa-dorsi-forward	https://api.openalex.org/works?filter=cites:W3210857398&per_page=80&select=id,title,doi,publication_year&sort=publication_date:desc
+oa-forward2	https://api.openalex.org/works?filter=cites:W2158121106%7CW2963155938&per_page=150&page=2&select=id,title,doi,publication_year&sort=publication_date:desc
+oa-ganesh	https://api.openalex.org/works?search=Dense%20Error%20Correction%20for%20Low-Rank%20Matrices%20via%20Principal%20Component%20Pursuit&per_page=5&select=id,title,doi,cited_by_count
+oa-ganesh-forward	https://api.openalex.org/works?filter=cites:W2004238554&per_page=140&select=id,title,doi,publication_year&sort=publication_date:desc
+github	gh search repos 'matrix-completion user:jeff-kline' --limit 3 --json fullName
+github	gh search code 'CirculantHadamard' --owner openai --limit 2 --json path,repository
+github	gh search repos '"robust matrix completion"' --limit 40 --json fullName,description,updatedAt
+github	gh search repos '"oblivious outliers"' --limit 20 --json fullName,description,updatedAt
+github	gh search code '"oblivious" "matrix completion"' --extension tex --limit 40 --json path,repository
+github	gh search code '"robust matrix completion"' --extension tex --limit 50 --json path,repository
+github	gh search repos '"matrix completion"' --updated '>=2026-12-10' --limit 60 --json fullName,description,updatedAt
+github	gh search code 'robust matrix completion' --extension tex --limit 35 --json path,repository
+github	gh search code 'oblivious outliers' --extension tex --limit 35 --json path,repository
+berger.ps	https://www.cs.cornell.edu/home/kleinber/3d-recon.ps
+web-29	["https://arxiv.org/pdf/2505.12919","α ≤"]
+web-29	["https://arxiv.org/pdf/2601.07355","α ≤"]
+web-29	["https://arxiv.org/pdf/2410.05412","corruptions"]
+web-30	"Low-rank matrix" "dense corruptions" random sign assumption removal fixed sign errors arbitrary fraction p matrix completion semi-random
+web-30	"robust PCA" "majority" "corruptions" fixed signs low rank entrywise uniformly random support signs 2026
+web-30	entrywise "random signs" matrix recovery "arbitrary fraction" robust PCA excess corruptions smoothed analysis latent factors bilinear noise
+web-31	"matrix completion" sparse regularity lemma graphon adversarial errors low rank completion cut distance Chatterjee sampling graph recovery
+web-31	"low-rank approximation" robust corruption maximum consensus arbitrary errors constant rank matrix approximation Hamming rigidity optimal polynomial approximation additive error low rank
+web-31	"low rank" "oblivious" "matrix completion" derandomization uniform sampling contamination exact recovery dense arbitrary errors minority inliers
+web-32	"deterministic theory of low rank matrix completion" Chatterjee graphons stable recovery arbitrary sparse sampling minimax restricted Schatten norm Brockmann
+web-32	"low rank approximation" "entrywise" L0 PTAS fixed rank matrix error number mismatches Cohen Addad Woodruff min disagreements
+web-33	["https://arxiv.org/pdf/1910.01079","sparse"]
+web-33	["https://proceedings.mlr.press/v65/gamarnik17a/gamarnik17a.pdf","noise"]
+web-33	["https://www.columbia.edu/~ma3429/J10-SPL_Noisy_Matrix.pdf","noise"]
+web-34	https://arxiv.org/pdf/1807.05139
+web-35	Lundelius Lynch upper lower bound clocks synchronization pdf 1984 shifting technique lower bound clocks shift MIT
+web-36	["https://groups.csail.mit.edu/tds/papers/Lynch/ic84.pdf","shift"]

@@ -1,0 +1,36 @@
+# Random low-rank matrices can be recovered when most entries are wrong
+
+Jeffery Kline
+
+**Status: draft for version 1.0.0, December 28, 2026.** It is not yet a release candidate and has no DOI. Process-separated AI reviews have examined the proofs of Theorems 1–5 and the counterexamples of Section 14, one review each; the fixed-rank proofs (Theorems 6–7, Corollary 8) were examined in an earlier draft whose text they repeat unchanged. The [review record](audit/README.md) lists the findings and corrections. No independent human expert has examined the proofs, and the search for earlier work has not been run. [Read the paper (PDF)](paper/main.pdf) · [Review record](audit/README.md)
+
+In robust principal component analysis, [Candès, Li, Ma and Wright](https://arxiv.org/abs/0912.3599), and for sampled entries [Chen, Jalali, Sanghavi and Caramanis](https://arxiv.org/abs/1104.0354), turn guarantees for random error signs into guarantees for prescribed signs at half the corruption rate; this route needs a clean majority. We show that a random low-rank matrix can be recovered when only a fraction $p>0$ of the entries is clean, at hidden positions, and the errors are arbitrary numbers, possibly all of one sign, fixed independently of the matrix. Readings also carry adversarial perturbations of size at most $\varepsilon$. For a fixed matrix and an unknown error law, recovery with $p\le1/2$ is impossible in general.
+
+At fixed rank, let the $2N$ factors of an $N\times N$ matrix be independent, with densities on the unit ball bounded by a common constant, and let each entry read be clean independently with probability $p$. From $(1+\delta)N\log N/p$ random readings, a polynomial-time algorithm achieves root-mean-square error $O(\varepsilon)$. From $(1-\delta)N\log N/p$, no method can guarantee this, even if the clean positions are disclosed. Hidden errors thus cost no more readings than erasures. Under regular sampling the threshold is $N\log N/[-\log(1-p)]$.
+
+At growing rank, let $M=XY^\top/\sqrt r$ with Gaussian factors and $r\ge\log^4 N$, and fix errors bounded by $B$ with at least $pN$ zeros in each row. With $D$ readings per row, consistent recovery as $\varepsilon\to0$, uniformly over such errors, is possible exactly when $rB^2/D\to0$. With all entries read, bounded errors, a Bernoulli clean mask and $\varepsilon\le r^{-C}$, a polynomial-time algorithm achieves error $O(\varepsilon)$ for $r\le N^c$, with $c,C$ depending on $p$. Gaussian integration-by-parts tests detect surplus directions: a false direction passing every test would make each row of errors look diffuse, yet the clean entries form an atom at zero. With all entries read and $r^2\log^2N=o(N)$, errors from a known finite set are decoded exactly, with no clean entries needed.
+
+## What is new
+
+Robust principal component analysis recovers a low-rank matrix from corrupted entries when the signs of the errors are random: [Ganesh et al.](https://arxiv.org/abs/1001.2362) and [Chen, Jalali, Sanghavi and Caramanis](https://arxiv.org/abs/1104.0354) allow almost all entries to be corrupted under independent symmetric signs. For errors of prescribed sign, the reduction of [Candès, Li, Ma and Wright](https://arxiv.org/abs/0912.3599) (Theorem 2.3), in the sampled form of Chen et al. (Lemma 1), works at half the corruption rate and so needs a clean majority. Here the randomness comes from the matrix instead, and any fixed clean fraction $p>0$ is allowed.
+
+- **Hidden errors cost no more than erasures (Theorem 6, principal result).** Fixed rank, factors independent with bounded densities on the unit ball, each read entry clean with probability $p$, errors fixed independently of the factors and possibly unbounded. The first-order number of readings for root-mean-square error $O(\varepsilon)$ is $N\log N/p$ under independent sampling and $N\log N/[-\log(1-p)]$ under regular sampling. Above it a polynomial-time decoder succeeds (a randomized version runs in $N$ polylog $N$ operations); below it no estimator can guarantee this accuracy, even if the clean positions are disclosed.
+- **Deterministic graphs and flagging (Theorem 7, Corollary 8).** The upper bound holds for any fixed observed and clean graphs with stated degree and spectral conditions, and the decoder flags no clean reading and every reading whose error exceeds $2(1+B_N)\varepsilon$, with $B_N=\exp(C\log N/\log\log N)$.
+- **How large the errors may be at growing rank (Theorems 1 and 2).** Gaussian factors, $r\ge\log^4N$, $D$ readings per row, at least $pN$ zero errors per row. Consistency uniformly over errors bounded by $B$ is possible exactly when $rB^2/D\to0$; Theorem 2 gives a rate and an exact criterion in terms of the fraction of large errors.
+- **Linear stability at growing rank (Theorem 4, principal result).** With all entries read, bounded errors, clean positions spread over rows and columns (a Bernoulli mask of fixed density suffices) and $\varepsilon\le r^{-C}$, a polynomial-time algorithm achieves root-mean-square error $O(\varepsilon)$ for $\log^4N\le r\le N^c$, with $c,C$ depending on $p$. The new step is a test, built from Gaussian integration by parts weighted by residual phases, that every spurious direction must fail, because the clean entries put an atom at zero in every row of errors.
+- **Structured errors (Theorems 3 and 5).** Errors in a known finite set or a known finite union of lattice translates are decoded exactly, with no clean entries. Errors forming a low-rank matrix with a spectral gap, on a Bernoulli bad mask, are located exactly and then removed.
+- **Counterexamples (Section 14).** With a fixed matrix and an unknown error law, recovery at $p\le1/2$ is impossible in general; randomness on only one side of the factorization is not enough; the maximum-error multiplier cannot be constant; and minimizing absolute error alone can prefer a wrong matrix of the same rank when $p<0.2044$.
+
+The integration-by-parts identity behind Theorem 4 is the one used in non-Gaussian component analysis ([Blanchard et al.](https://proceedings.neurips.cc/paper/2005/file/3070e6addcd702cb58de5d7897bfdae1-Paper.pdf)). The sign reduction is due to Candès, Li, Ma and Wright, and the exact completion step in Theorems 3 and 5 uses a theorem of [Chen](https://arxiv.org/abs/1310.0154). The search for earlier versions of the results has not yet been run, so every novelty statement here is provisional.
+
+## What the theorems do not say
+
+- The factors are random and the errors are fixed independently of them. For a fixed matrix, recovery at $p\le1/2$ is impossible in general (Section 14).
+- The growing-rank results assume Gaussian factors.
+- Theorem 4 needs every entry, bounded errors and noise at most $r^{-C}$. Its rank exponent $c$ is small, and the degree of its polynomial running time grows like $1/p^2$. Appendix A sketches a version for sampled entries; it is unchecked, and no theorem uses it.
+- The fixed-rank lower bound concerns guaranteed accuracy proportional to $\varepsilon$. It does not rule out consistency with fewer readings.
+- The constants are not explicit and the algorithms are not practical as stated.
+
+## Paper
+
+The paper is [`paper/main.tex`](paper/main.tex), with the reading copy [`paper/main.pdf`](paper/main.pdf). Build it with `pdflatex` three times.

@@ -1,0 +1,77 @@
+11c11
+< \fancyhead[R]{\small Release candidate}
+---
+> \fancyhead[R]{\small Draft for version 1.0.0}
+123,124c123,124
+< uses whole columns of corrupted readings, so the row quota is the only
+< assumption on the clean positions.
+---
+> uses whole columns of corrupted readings, which the row quota permits;
+> it does not apply when clean entries are also required in every column.
+140,143c140,145
+< errors given by a fixed matrix of rank $o(\sqrt r)$ whose entries are
+< bounded away from zero and whose smallest nonzero singular value is
+< large, on a Bernoulli bad mask with all entries read, by two singular
+< value truncations.
+---
+> errors given by a fixed matrix of rank $o(\sqrt r)$ whose entries have
+> absolute values in $[a,L]$ with $a>0$ and whose smallest nonzero
+> singular value is large, on a Bernoulli bad mask with all entries read,
+> for $r=o(\sqrt{N/\log N})$; two singular value truncations locate the
+> bad entries exactly, and the matrix is then recovered with
+> root-mean-square error $O(\eps)$, exactly at zero noise.
+151c153,154
+< the errors. For a candidate subspace $W$, the residual of each reading after
+---
+> the errors. For a candidate subspace $W$ that nearly contains the column
+> space, the residual of each reading after
+156,157c159,160
+< residual: genuine directions pass it, and if a subspace with a surplus
+< dimension passed every test, the errors of many rows would look
+---
+> residual: genuine directions pass it, and if such a subspace with a
+> surplus dimension passed every test, the errors of many rows would look
+169a173,189
+> Random factors are the standard test case in this field: Cand\`es and
+> Recht \cite[Section~7]{cr} and Cand\`es, Li, Ma and Wright
+> \cite[Section~4.2]{clmw} generate their test matrices as products of
+> independent Gaussian factors, which is our growing-rank model up to
+> scaling. Cand\`es, Li, Ma and Wright also ask there how much is gained
+> by knowing the locations of the corrupted entries. In our fixed-rank
+> model Theorem~\ref{main} answers this for the number of readings: to
+> first order, nothing. The growing-rank proofs use Gaussian integration
+> by parts, and we do not know whether they extend to other factor laws.
+> At fixed rank, Theorem~\ref{main} needs only independent factors with
+> bounded densities, for instance fixed factors perturbed by independent
+> noise of fixed size with a bounded density. Some randomness in the
+> matrix is needed: for a fixed matrix and an unknown error law,
+> Section~\ref{boundaries} shows that a clean minority does not suffice in
+> general, and randomness in the factors on one side only does not suffice
+> either.
+> 
+1878,1879c1898,1899
+< Two further works recover a low-rank matrix from errors whose positions
+< are unknown, without random signs. Pimentel-Alarc\'on and Nowak
+---
+> Two further works treat errors at unknown positions without random
+> signs. Pimentel-Alarc\'on and Nowak
+1885,1889c1905,1913
+< sampling graph, with at most $F$ corrupted readings in any row or
+< column, placed adversarially; their sufficient sampling density
+< $(\log n+2F\log\log n)/n$ is sharp among algorithms of a stated kind.
+< Neither allows a clean minority, an error proportional to $\eps$ under
+< adversarial perturbations, or growing rank.
+---
+> sampling graph; a row or column is corrupted if any of its readings is,
+> at most $F$ corrupted rows and columns may neighbor any row or column,
+> the corruptions are adversarial, and the uncorrupted rows and columns
+> are recovered. Their sufficient sampling density
+> $(\log n+2F\log\log n+x)/n$ with $x\to\infty$ is sharp among
+> skew-nonamplifying algorithms. Neither allows a clean minority or an
+> error proportional to $\eps$ under adversarial perturbations;
+> Pimentel-Alarc\'on and Nowak allow any rank, but with a corrupted
+> fraction at most of order $1/r$ in each row.
+2101a2126,2128
+> \bibitem{cr} E.~J. Cand\`es and B. Recht.
+> \href{https://arxiv.org/abs/0805.4471}{Exact matrix completion via convex optimization}.
+> \emph{Found.\ Comput.\ Math.} 9 (2009), 717--772. arXiv:0805.4471.
