@@ -38,3 +38,17 @@ import MinorityClean
 #print axioms MinorityClean.flagging
 #print axioms MinorityClean.score_risk
 #print axioms MinorityClean.clip_moment
+#print axioms MinorityClean.colTest_le_raw_of_le
+#print axioms MinorityClean.assembled_surplus
+#print axioms MinorityClean.tail_count
+#print axioms MinorityClean.final_risk
+#print axioms MinorityClean.product_risk
+#print axioms MinorityClean.bessel_fintype_real
+#print axioms MinorityClean.bessel_fintype
+#print axioms MinorityClean.basisWord_orthonormal
+#print axioms MinorityClean.sum_basisWord_wordProd
+#print axioms MinorityClean.sum_basisWord_directional
+#print axioms MinorityClean.ambient_projection
+#print axioms MinorityClean.assembled_surplus_ambient
+#print axioms MinorityClean.graph_expansion
+#print axioms MinorityClean.graph_tail
