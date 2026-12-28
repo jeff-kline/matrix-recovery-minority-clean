@@ -44,3 +44,5 @@ import MinorityClean
 #print axioms MinorityClean.sum_basisWord_directional
 #print axioms MinorityClean.ambient_projection
 #print axioms MinorityClean.assembled_surplus_ambient
+#print axioms MinorityClean.graph_expansion
+#print axioms MinorityClean.graph_tail

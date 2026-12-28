@@ -25,7 +25,7 @@ def rawColumn {N d : ℕ} (L m T : ℕ) (t0 : ℝ)
   ∑ i, ∑ n ∈ range (T+1), ∑ l ∈ range (L+1), ∑ a ∈ range m,
     ∑ w : Fin a → Fin d, ‖rawTest (fun i j => R i j / (t0 * 2^n)) x i l a k w‖^2
 
-/-- Surplus detection with every input derived from the frames and the clean sets. -/
+/-- Projected surplus detection under explicit frame, leverage, scale and residual bounds. -/
 def assembledSurplus : Prop :=
   ∀ (p : ℝ), 0 < p →
   ∃ (L m : ℕ) (κ : ℝ), 0 < L ∧ 0 < m ∧ Even m ∧ 0 < κ ∧

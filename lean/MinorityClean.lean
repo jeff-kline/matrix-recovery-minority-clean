@@ -18,3 +18,4 @@ public import MinorityClean.Tensor
 public import MinorityClean.Assembly
 public import MinorityClean.Tail
 public import MinorityClean.Ambient
+public import MinorityClean.Graph
