@@ -108,7 +108,7 @@ theorem leak_rank : leakRankTarget := by
   · have h1 : (r : ℝ) < (d : ℝ) + 1 := by linarith
     have h2 : r < d + 1 := by exact_mod_cast h1
     omega
-  · rw [h] at first
+  · have hd : (d : ℝ) = (r : ℝ) := by rw [h]
     linarith
 
 theorem project_loss : projectLossTarget := by
