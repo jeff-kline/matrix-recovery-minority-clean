@@ -164,7 +164,7 @@ theorem selection : selectionTarget := by
   · intro h
     have tri := norm_sub_norm_le u ((damp:ℂ)*φ)
     have h1 := mul_le_mul_of_nonneg_left tri hs0
-    rw [hnorm] at h1 herr'
+    rw [hnorm] at h1
     have h2 : 3*p/16 ≤ scale * (damp*‖φ‖) := by linarith
     have h3 := mul_le_mul_of_nonneg_right hhi (norm_nonneg φ)
     refine ⟨by linarith, ?_⟩
