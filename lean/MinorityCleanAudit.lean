@@ -70,3 +70,4 @@ import MinorityClean
 #print axioms MinorityClean.selection
 #print axioms MinorityClean.regression_transfer
 #print axioms MinorityClean.matrix_risk
+#print axioms MinorityClean.matrix_output

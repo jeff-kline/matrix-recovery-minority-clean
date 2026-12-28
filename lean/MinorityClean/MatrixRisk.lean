@@ -126,4 +126,65 @@ theorem matrix_risk : matrixRiskTarget := by
   refine le_of_mul_le_mul_left ?_ hm'
   linarith
 
+def matrixMSE {N : ℕ} (truth est : Fin N → Fin N → ℝ) : ℝ :=
+  (∑ j, ∑ i, (truth j i - est j i)^2) / (N:ℝ)^2
+
+def matrixOutputTarget : Prop :=
+  ∀ {Ω : Type} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
+    {N m : ℕ} (ι : Fin m ↪ Fin N) (C H q c L : ℝ)
+    (X Y Z bad : Fin m → Ω → ℝ) (truth est : Ω → Fin N → Fin N → ℝ)
+    (fit : Ω → Fin m → Fin N → ℝ),
+  0 < N → 0 < m → c*N ≤ (m:ℝ) →
+  0 < C → 0 < H → 0 < q → 4*C^2*H*q ≤ 1 → 0 < c → 0 < L →
+  (∀ j, Integrable (X j) μ ∧ Integrable (Y j) μ ∧ Integrable (Z j) μ ∧
+    Integrable (fun w => (X j w)^2) μ ∧ Integrable (fun w => tooLarge C (X j w)) μ ∧
+    Integrable (bad j) μ) →
+  (∀ j w, 0 ≤ X j w ∧ 0 ≤ Y j w ∧ (Z j w)^2 ≤ X j w * Y j w) →
+  (∀ j, (∫ w, Z j w ∂μ) = 1 ∧ (∫ w, Y j w ∂μ) ≤ C ∧
+    (∫ w, (X j w)^2 ∂μ) ≤ H ∧ (∫ w, bad j w ∂μ) ≤ q/4) →
+  (∀ j w, 0 ≤ bad j w ∧ (bad j w < 1 →
+    L * X j w * N ≤ (∑ i, (fit w j i - truth w (ι j) i)^2) ∧
+    (∑ i, (fit w j i - est w (ι j) i)^2) ≤ (∑ i, (truth w (ι j) i - est w (ι j) i)^2))) →
+  Integrable (fun w => failAt (c*L*q/(32*C)) (matrixMSE (truth w) (est w))) μ →
+  q/2 ≤ ∫ w, failAt (c*L*q/(32*C)) (matrixMSE (truth w) (est w)) ∂μ
+
+theorem matrix_output : matrixOutputTarget := by
+  intro Ω _ μ _ N m ι C H q c L X Y Z bad truth est fit hN hm hcN hC hH hq hCHq hc hL
+    hint hpos hmom hfit hF
+  have hN' : (0 : ℝ) < (N : ℝ) := by exact_mod_cast hN
+  obtain ⟨e, he⟩ : ∃ e : Fin m → Ω → ℝ, ∀ j w,
+      e j w = (∑ i, (truth w (ι j) i - est w (ι j) i)^2) / (N : ℝ) := ⟨_, fun _ _ => rfl⟩
+  have hecond : ∀ j w, 0 ≤ e j w ∧ 0 ≤ bad j w ∧ (bad j w < 1 → L * X j w ≤ 4 * e j w) := by
+    intro j w
+    refine ⟨?_, (hfit j w).1, fun hb => ?_⟩
+    · rw [he]
+      exact div_nonneg (sum_nonneg fun _ _ => sq_nonneg _) hN'.le
+    · have h := (hfit j w).2 hb
+      refine regression_transfer L (X j w) (e j w) (truth w (ι j)) (fit w j) (est w (ι j))
+        hN h.1 h.2 ?_
+      rw [he]
+      exact (mul_div_cancel₀ _ hN'.ne').symm
+  have hR : ∀ w, c * (∑ j, e j w) ≤ (m : ℝ) * matrixMSE (truth w) (est w) := by
+    intro w
+    obtain ⟨S, hS⟩ : ∃ S : Fin N → ℝ, ∀ k, S k = ∑ i, (truth w k i - est w k i)^2 :=
+      ⟨_, fun _ => rfl⟩
+    have hS0 : ∀ k, 0 ≤ S k := fun k => by
+      rw [hS]
+      exact sum_nonneg fun _ _ => sq_nonneg _
+    have hsel : ∑ j : Fin m, S (ι j) ≤ ∑ k, S k := by
+      rw [← sum_map univ ι S]
+      exact sum_le_sum_of_subset_of_nonneg (subset_univ _) fun k _ _ => hS0 k
+    have hM : matrixMSE (truth w) (est w) = (∑ k, S k) / (N : ℝ)^2 := by
+      simp only [matrixMSE, hS]
+    have hE : ∑ j, e j w = (∑ j : Fin m, S (ι j)) / (N : ℝ) := by
+      simp only [he, hS, sum_div]
+    have h1 : c * ((∑ j : Fin m, S (ι j)) / (N : ℝ)) =
+        (c * N * ∑ j : Fin m, S (ι j)) / (N : ℝ)^2 := by
+      field_simp
+    rw [hM, hE, h1, ← mul_div_assoc]
+    exact div_le_div_of_nonneg_right
+      (mul_le_mul hcN hsel (sum_nonneg fun j _ => hS0 _) (Nat.cast_nonneg _)) (sq_nonneg _)
+  exact matrix_risk μ C H q c L X Y Z e bad (fun w => matrixMSE (truth w) (est w))
+    hm hC hH hq hCHq hc hL hint hpos hmom hecond hR hF
+
 end MinorityClean
