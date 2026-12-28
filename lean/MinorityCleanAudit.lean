@@ -71,3 +71,5 @@ import MinorityClean
 #print axioms MinorityClean.regression_transfer
 #print axioms MinorityClean.matrix_risk
 #print axioms MinorityClean.matrix_output
+#print axioms MinorityClean.refine_to_tolerance
+#print axioms MinorityClean.conditional_recovery
