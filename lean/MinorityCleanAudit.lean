@@ -54,3 +54,5 @@ import MinorityClean
 #print axioms MinorityClean.graph_tail
 #print axioms MinorityClean.clean_tangent
 #print axioms MinorityClean.tangent_transfer
+#print axioms MinorityClean.clip_breakpoints
+#print axioms MinorityClean.clip_projection

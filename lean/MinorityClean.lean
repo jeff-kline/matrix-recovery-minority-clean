@@ -23,3 +23,4 @@ public import MinorityClean.Tail
 public import MinorityClean.Ambient
 public import MinorityClean.Graph
 public import MinorityClean.Tangent
+public import MinorityClean.Clip
