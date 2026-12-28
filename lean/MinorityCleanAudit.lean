@@ -14,3 +14,8 @@ import MinorityClean
 #print axioms MinorityClean.surplus_detection_columns
 #print axioms MinorityClean.detection_parameters
 #print axioms MinorityClean.scalar_detection_uniform
+#print axioms MinorityClean.frame_norm
+#print axioms MinorityClean.projection_identity
+#print axioms MinorityClean.bessel
+#print axioms MinorityClean.surplus_witness_mass
+#print axioms MinorityClean.witness_leverage
