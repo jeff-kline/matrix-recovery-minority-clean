@@ -24,6 +24,15 @@ The informed exchange is a collaborator's review, not an examination: the review
 | `exams/thm4-codex/` | Theorem 4, second provider (Codex, 28 December) | fresh Codex context: NOT-BROKEN for a fixed Bernoulli density above p (its objection to densities approaching p is excluded by the word "fixed" at line 479) | fresh Codex context: VERIFIED; Codex coordinator (author of the working proof, informed, did not read the Claude report): VERIFIED | asks for an explicit r² iteration cap with a default return (makes the algorithm total), a fixed witness mask chosen from E, conjugation for negative frequencies, explicit tolerances; no new hypothesis |
 | `exams/thm12/` | Theorems 1–2 | NOT-BROKEN | VERIFIED; six documentation notes (what the estimator is told, uniformity, the necessity clause, the fixed-accuracy paragraph, the BvH citation number unchecked) | notes to the prose pass and to Codex |
 
+## Lean formalization (28 December 2026)
+
+The Lean statements were specified by Codex (`inputs/lean/specs/`, plans in `inputs/lean/plans/`) and checked by Claude against their derivations before two Claude Sonnet agents formalized them. The exchange during the Lean work is in `inputs/lean/codex-to-claude-lean.md` and `inputs/lean/claude-to-codex-lean.md` (copies from the first Lean entry on; the earlier part is in `inputs/exchange/`). The Lean kernel checks the proofs; the reviews below check statements and prose, not proofs.
+
+| File | Who | What it covered | Result | Disposition |
+|---|---|---|---|---|
+| `inputs/lean/codex-to-claude-lean.md` (LEAN 077, 081, 091, 093) | Codex (informed, wrote the specifications) | the merged statements against its proposed targets; the coverage ratings and status-table texts | all supplied definitions identical except one parenthesization (`comparisonTarget`, the intended reading) and one spacing change for the parser (`Clip.lean`); wording fixes to the table and `lean/README.md` | all applied before the author's approvals |
+| `lean-prose-check.md` (examined texts in `inputs/lean-prose-check/`) | fresh Claude agent (Opus), read-only | every sentence describing the formalization in the README section (draft 3), `lean/README.md` at 338d8a7, the `VERIFICATION.md` Lean section draft, the `ADMISSION.md` sentence and the Role of AI sentence, against the Lean source at 338d8a7 | PASS WITH FIXES: F1 misdescribed the build script; F3–F6 overstated ("a run of the algorithm", an unstated constant in the surplus bound, incomplete hypothesis lists, `Defs.lean`); F7, F8 notes. Recheck of the changed sentences: PASS WITH FIXES, one grammar nit | F1–F7 and the nit applied (`lean/README.md` c4153fe, README section approved by the author 28 December); F8 not applied: the Role of AI paragraph is the author's fixed standard text |
+
 ## Parts no review has covered
 
 The release examinations (table above) covered Theorems 1–5 and Section 14 in the technical draft `inputs/handoff-026-main.tex`; Theorems 6–7 and Corollary 8 were examined in earlier drafts whose text the paper repeats. Not covered by any proof examination:

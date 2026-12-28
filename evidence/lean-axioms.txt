@@ -64,3 +64,8 @@
 'MinorityClean.frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MinorityClean.difference_law' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MinorityClean.selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinorityClean.regression_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinorityClean.matrix_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinorityClean.matrix_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinorityClean.refine_to_tolerance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinorityClean.conditional_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
