@@ -52,3 +52,5 @@ import MinorityClean
 #print axioms MinorityClean.assembled_surplus_ambient
 #print axioms MinorityClean.graph_expansion
 #print axioms MinorityClean.graph_tail
+#print axioms MinorityClean.clean_tangent
+#print axioms MinorityClean.tangent_transfer
