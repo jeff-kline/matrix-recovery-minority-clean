@@ -33,7 +33,7 @@ def comparisonTarget : Prop :=
   ∀ {r : ℕ} (x y xp yp : Fin r → ℝ) (B : ℝ),
   (∑ k, (x k-xp k)^2) ≤ B^2 → (∑ k, (y k-yp k)^2) ≤ B^2 →
   |(∑ k, x k*y k) -
-    (∑ k, xp k*yp k + (x k-xp k)*yp k + xp k*(y k-yp k))| ≤ B^2
+    (∑ k, (xp k*yp k + (x k-xp k)*yp k + xp k*(y k-yp k)))| ≤ B^2
 
 theorem absolute_fit : absoluteFitTarget := by
   intro ι _ _ C E noise d y0 y1 dist a b ε design tol hn _ hab hE hnoise hC hsub h0 h1 hfit
@@ -74,7 +74,7 @@ theorem absolute_fit : absoluteFitTarget := by
 
 theorem comparison : comparisonTarget := by
   intro r x y xp yp B hx hy
-  have e : (∑ k, x k*y k) - (∑ k, xp k*yp k + (x k-xp k)*yp k + xp k*(y k-yp k))
+  have e : (∑ k, x k*y k) - (∑ k, (xp k*yp k + (x k-xp k)*yp k + xp k*(y k-yp k)))
       = ∑ k, (x k - xp k) * (y k - yp k) := by
     rw [← sum_sub_distrib]
     exact sum_congr rfl fun k _ => by ring
