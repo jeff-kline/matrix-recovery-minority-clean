@@ -160,6 +160,7 @@ theorem surplus_detection_residuals (N L m d T : ℕ) (r K2 D κ op p t0 : ℝ)
         unfold rowDir
         rw [mul_sum]
         refine sum_congr rfl fun k _ => ?_
+        dsimp only
         rw [← hs2i, ← mul_assoc, mul_div_cancel₀ _ hs0.ne']
       rw [hE i j hj, sub_zero, div_mul_eq_mul_div, hrow, add_div]
     refine clean_rms_atom N L p (v i) (C i) _ hp (hC i) hi.2 ?_
