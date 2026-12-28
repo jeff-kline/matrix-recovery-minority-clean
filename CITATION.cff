@@ -14,3 +14,12 @@ keywords:
   - gross errors
   - low-rank matrices
   - Stein's identity
+date-released: 2026-12-28
+doi: "10.5281/zenodo.25705304"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25705304"
+    description: "Version 1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25705303"
+    description: "All versions"
