@@ -47,10 +47,10 @@ jobs:
           if grep -rn --include='*.lean' -E '\bsorry\b|\badmit\b|native_decide|^axiom ' MinorityClean.lean MinorityClean; then
             echo "placeholders found"; if [ $strict = 1 ]; then exit 1; fi
           fi
-          # Join wrapped axiom lists onto one line, then require only the three standard axioms.
-          tr '\n' ' ' < axioms.txt | sed 's/\x27/\n\x27/g' > axioms-joined.txt
-          if grep -E 'depends on axioms' axioms-joined.txt | sed 's/.*depends on axioms: \[//; s/\].*//' | tr ',' '\n' | sed 's/^ *//; s/ *$//' | grep -v -E '^(propext|Classical\.choice|Quot\.sound)$' | grep -q .; then
-            echo "non-standard axiom in the report"; grep -o 'depends on axioms: \[[^]]*\]' axioms-joined.txt | sort | uniq -c; if [ $strict = 1 ]; then exit 1; fi
+          # Every #print axioms name in MinorityCleanAudit.lean must match exactly one report entry
+          # with only the standard axioms; missing, duplicate, extra or bad entries fail (Codex review 041).
+          if ! python3 -I scripts/check_axioms.py MinorityCleanAudit.lean axioms.txt; then
+            if [ $strict = 1 ]; then exit 1; fi
           fi
           # Match Lean error lines only: a declaration name may contain "error" (2026-12-23: `error_lt`).
           if grep -qE 'error:|unknown (constant|identifier)' axioms.txt; then echo "axiom report has errors"; exit 1; fi
