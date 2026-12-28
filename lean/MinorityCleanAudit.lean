@@ -9,3 +9,8 @@ import MinorityClean
 #print axioms MinorityClean.exp_remainder
 #print axioms MinorityClean.scalar_detection
 #print axioms MinorityClean.surplus_detection
+#print axioms MinorityClean.col_contraction
+#print axioms MinorityClean.norm_sq_sum_le_of_unit
+#print axioms MinorityClean.surplus_detection_columns
+#print axioms MinorityClean.detection_parameters
+#print axioms MinorityClean.scalar_detection_uniform

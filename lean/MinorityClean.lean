@@ -8,3 +8,5 @@ public import MinorityClean.Fourier
 public import MinorityClean.Remainder
 public import MinorityClean.Scalar
 public import MinorityClean.Theorems
+public import MinorityClean.Columns
+public import MinorityClean.Parameters
