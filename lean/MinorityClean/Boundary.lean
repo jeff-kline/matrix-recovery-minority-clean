@@ -62,8 +62,8 @@ theorem ambiguity : ambiguityTarget := by
     · simp [offset, report, mass, Fin.sum_univ_three, sub_eq_zero, hB.symm, hne]
   · have h : (∑ y, joint p y * f (readings A B A y)) +
         (∑ y, joint p y * (1 - f (readings A B B y))) = 1 := by
-      rw [← sum_add_distrib, ← hjoint]
-      refine sum_congr rfl fun y _ => ?_
+      rw [← sum_add_distrib]
+      refine (sum_congr rfl fun y _ => ?_).trans hjoint
       rw [← hread y]
       ring
     by_contra hcon

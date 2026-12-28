@@ -60,7 +60,7 @@ theorem score_risk : scoreRiskTarget := by
       ∫ w, (2 * H + (X w)^2 + 4 * C^2 * H^2 * tooLarge C (X w)) ∂μ :=
     integral_mono (iX.const_mul (4 * C * H)) (i1.add i2) pt2
   rw [integral_add i1 i2, integral_add (integrable_const (2 * H)) iX2,
-    integral_const_mul, integral_const_mul, integral_const, probReal_univ, one_smul] at h2
+    integral_const, probReal_univ, one_smul, integral_const_mul, integral_const_mul] at h2
   refine le_of_mul_le_mul_left ?_ hH
   have h3 := mul_le_mul_of_nonneg_left hEX (show 0 ≤ 4 * H by positivity)
   linarith
