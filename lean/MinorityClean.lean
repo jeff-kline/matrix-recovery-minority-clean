@@ -24,3 +24,4 @@ public import MinorityClean.Ambient
 public import MinorityClean.Graph
 public import MinorityClean.Stop
 public import MinorityClean.Regression
+public import MinorityClean.Phases
