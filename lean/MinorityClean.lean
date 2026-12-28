@@ -13,3 +13,4 @@ public import MinorityClean.Parameters
 public import MinorityClean.Frames
 public import MinorityClean.Huber
 public import MinorityClean.Stopping
+public import MinorityClean.Residuals

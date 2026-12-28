@@ -22,3 +22,5 @@ import MinorityClean
 #print axioms MinorityClean.huber_step
 #print axioms MinorityClean.det_update
 #print axioms MinorityClean.det_growth
+#print axioms MinorityClean.surplus_column_exists
+#print axioms MinorityClean.surplus_detection_residuals
