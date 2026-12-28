@@ -26,7 +26,7 @@ The informed exchange is a collaborator's review, not an examination: the review
 
 ## Lean formalization (28 December 2026)
 
-The Lean statements were specified by Codex (`inputs/lean/specs/`, plans in `inputs/lean/plans/`) and checked by Claude against their derivations before two Claude Sonnet agents formalized them. The exchange during the Lean work is in `inputs/lean/codex-to-claude-lean.md` and `inputs/lean/claude-to-codex-lean.md` (copies from the first Lean entry on; the earlier part is in `inputs/exchange/`). The Lean kernel checks the proofs; the reviews below check statements and prose, not proofs.
+The Lean statements were specified by Codex (`inputs/lean/specs/`, plans in `inputs/lean/plans/`) and checked by Claude against their derivations before two Claude Sonnet agents formalized them. The exchange during the Lean work is in `inputs/lean/codex-to-claude-lean.md` and `inputs/lean/claude-to-codex-lean.md` (copies from the first Lean entry on; the earlier part is in `inputs/exchange/`). Relative links in the frozen plans and exchange refer to the original workspace layout; the specifications are in `inputs/lean/specs/`, and helper scripts named there were not filed. Two planning tables of Lean coverage and estimated effort, filed at commits 8207355 and 063d856, were removed from the record on 28 December 2026 at the author's choice: they were planning notes, not reviews. The Lean kernel checks the proofs; the reviews below check statements and prose, not proofs.
 
 | File | Who | What it covered | Result | Disposition |
 |---|---|---|---|---|

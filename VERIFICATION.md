@@ -18,4 +18,4 @@ The Lean files are in [`lean/`](lean/), with Lean and Mathlib v4.36.0 pinned in 
 
 `make paper` replaces `paper/main.pdf` with a rebuilt copy. It needs `pdflatex`, `glyphtounicode.tex` and the packages `amsmath`, `amssymb`, `amsthm`, `amsfonts`, `booktabs`, `microtype`, `fancyhdr`, `geometry`, `xcolor` and `hyperref`. It runs three passes and fails if the last log reports an undefined reference, an overfull box or a request to run LaTeX again. The recorded compiler is pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2021/MacPorts 2021.58693_2). With it, repeated builds give identical files. Other TeX versions can give a PDF with another hash.
 
-SHA-256 of `paper/main.pdf`: `3ee7f4165f2c92d26640e555de18c0c017ce8a35925870d84392b8c86125e0d1`
+SHA-256 of `paper/main.pdf`: `dc510b21928ca1ab22a3d1e0d2e5bdbe43a85ac02e578fd885518c7f5b5ef449`

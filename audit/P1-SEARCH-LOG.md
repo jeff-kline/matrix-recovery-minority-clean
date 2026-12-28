@@ -228,3 +228,7 @@ No paper found states any of Theorems 1–6 in the paper's regime. The nearest t
 ## Pre-public rescan, 28 December 2026 (UTC)
 
 Before the repository was made public: six OpenAlex searches restricted to works published from 15 November 2026 ("robust principal component analysis clean minority", "matrix completion majority corrupted entries random low-rank", "low-rank recovery gross errors fixed sign random factors", "non-Gaussian component analysis robust low-rank matrix", "errors and erasures low-rank matrix threshold", "oblivious outliers low-rank matrix recovery"; first eight results each by relevance), and the current "new" listings of stat.ML, cs.IT, math.ST and cs.DS on arXiv, screened by title for robust, corrupted, outlier, completion, low-rank, PCA and non-Gaussian. No relevant new work was found. The closest titles (extensive-rank denoising under non-Gaussian noise, PTF lower bounds for non-Gaussian component analysis, robust halfspace learning) concern other problems.
+
+## Rescan before the tag (28 December 2026)
+
+A search-only agent reran the queries of this log on 28 December 2026 (UTC), against arXiv (API and listings), OpenAlex (citing works and text search), Zenodo, Hexagon and GitHub. Result: no overlap found. Record: [P1-RESCAN-2026-12-28.md](P1-RESCAN-2026-12-28.md), query log [queries-rescan-2026-12-28.tsv](queries-rescan-2026-12-28.tsv). Limits: arXiv had announced nothing dated after 25 December; screening used listings, titles and abstracts; aiXiv and general web search were not rerun.

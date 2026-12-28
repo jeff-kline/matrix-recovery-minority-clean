@@ -1,0 +1,111 @@
+date_utc	source	query	hits	notes
+2026-12-28T03:19Z	export.arxiv.org API	all:"matrix completion" AND all:"majority" AND all:corrupted	0	updated>=2026-12-27; total 1; newest update 2020-10-23;
+2026-12-28T03:19Z	export.arxiv.org API	all:"matrix completion" AND all:oblivious	0	updated>=2026-12-27; total 1; newest update 2021-11-04;
+2026-12-28T03:20Z	export.arxiv.org API	all:"low-rank" AND all:"oblivious noise"	0	updated>=2026-12-27; total 0; newest update -;
+2026-12-28T03:20Z	export.arxiv.org API	all:"low-rank" AND all:"oblivious adversary"	0	updated>=2026-12-27; total 0; newest update -;
+2026-12-28T03:20Z	export.arxiv.org API	all:"oblivious outliers" AND all:matrix	0	updated>=2026-12-27; total 1; newest update 2021-11-04;
+2026-12-28T03:20Z	export.arxiv.org API	abs:"robust PCA" AND abs:"corruption" AND abs:"arbitrary" AND abs:"fraction" AND abs:"signs"	0	updated>=2026-12-27; total 0; newest update -;
+2026-12-28T03:20Z	export.arxiv.org API	abs:"matrix completion" AND abs:"most entries" AND abs:corrupted	0	updated>=2026-12-27; total 1; newest update 2011-08-25;
+2026-12-28T03:20Z	export.arxiv.org API	abs:"low-rank" AND abs:"majority of" AND abs:"entries" AND abs:corrupted	0	updated>=2026-12-27; total 1; newest update 2015-09-12;
+2026-12-28T03:20Z	export.arxiv.org API	abs:"matrix completion" AND abs:outliers AND abs:"random low-rank"	0	updated>=2026-12-27; total 0; newest update -;
+2026-12-28T03:20Z	export.arxiv.org API	abs:"errors and erasures" AND abs:matrix	0	updated>=2026-12-27; total 11; newest update 2026-12-04;
+2026-12-28T03:20Z	export.arxiv.org API	abs:"list-decodable" AND abs:"low-rank"	0	updated>=2026-12-27; total 3; newest update 2026-12-21;
+2026-12-28T03:20Z	export.arxiv.org API	abs:"list-decodable" AND abs:PCA	0	updated>=2026-12-27; total 2; newest update 2021-11-12;
+2026-12-28T03:20Z	export.arxiv.org API	abs:"list-decodable" AND abs:matrix AND abs:completion	0	updated>=2026-12-27; total 3; newest update 2026-12-17;
+2026-12-28T03:20Z	export.arxiv.org API	abs:"non-Gaussian component analysis" AND abs:robust AND abs:"low-rank"	0	updated>=2026-12-27; total 0; newest update -;
+2026-12-28T03:20Z	export.arxiv.org API	abs:"non-Gaussian component analysis" AND abs:matrix	0	updated>=2026-12-27; total 3; newest update 2024-01-20;
+2026-12-28T03:20Z	export.arxiv.org API	abs:"Stein" AND abs:"robust" AND abs:"low-rank matrix recovery"	0	updated>=2026-12-27; total 0; newest update -;
+2026-12-28T03:20Z	export.arxiv.org API	abs:"Stein's identity" AND abs:outliers	0	updated>=2026-12-27; total 0; newest update -;
+2026-12-28T03:21Z	export.arxiv.org API	abs:entrywise AND abs:nonlinear AND abs:spectral AND abs:"low-rank" AND abs:noise	0	updated>=2026-12-27; total 1; newest update 2026-11-23;
+2026-12-28T03:21Z	export.arxiv.org API	abs:modulo AND abs:"low-rank" AND abs:matrix	0	updated>=2026-12-27; total 6; newest update 2026-11-09;
+2026-12-28T03:21Z	export.arxiv.org API	abs:"unlimited sampling" AND abs:"low-rank"	0	updated>=2026-12-27; total 0; newest update -;
+2026-12-28T03:21Z	export.arxiv.org API	abs:"matrix completion" AND abs:"discrete" AND abs:outliers	0	updated>=2026-12-27; total 1; newest update 2025-04-20;
+2026-12-28T03:21Z	export.arxiv.org API	abs:"low-rank" AND abs:"integer" AND abs:"offsets"	0	updated>=2026-12-27; total 1; newest update 2026-11-26;
+2026-12-28T03:21Z	export.arxiv.org API	abs:"low-rank" AND abs:"finite alphabet" AND abs:sparse AND abs:recovery	0	updated>=2026-12-27; total 0; newest update -;
+2026-12-28T03:21Z	export.arxiv.org API	abs:"matrix completion" AND abs:"quantized" AND abs:"corruptions"	0	updated>=2026-12-27; total 2; newest update 2017-10-26;
+2026-12-28T03:21Z	export.arxiv.org API	abs:"low-rank plus sparse" AND abs:"sign"	0	updated>=2026-12-27; total 2; newest update 2026-11-19;
+2026-12-28T03:21Z	export.arxiv.org API	abs:"robust matrix completion" AND abs:"sample complexity" AND abs:optimal	0	updated>=2026-12-27; total 0; newest update -;
+2026-12-28T03:21Z	export.arxiv.org API	abs:"matrix completion" AND abs:"semi-random" AND abs:corruption	0	updated>=2026-12-27; total 0; newest update -;
+2026-12-28T03:21Z	export.arxiv.org API	abs:"matrix completion" AND abs:"contaminated" AND abs:"breakdown"	0	updated>=2026-12-27; total 0; newest update -;
+2026-12-28T03:21Z	export.arxiv.org API	abs:"robust subspace recovery" AND abs:"inliers" AND abs:"arbitrarily small fraction"	0	updated>=2026-12-27; total 0; newest update -;
+2026-12-28T03:21Z	export.arxiv.org API	abs:"matrix sensing" AND abs:"oblivious"	0	updated>=2026-12-27; total 0; newest update -;
+2026-12-28T03:21Z	export.arxiv.org API	abs:"matrix completion" AND abs:"non-zero mean" AND abs:noise	0	updated>=2026-12-27; total 0; newest update -;
+2026-12-28T03:21Z	export.arxiv.org API	abs:"phase" AND abs:"characteristic function" AND abs:"low-rank matrix" AND abs:outliers	0	updated>=2026-12-27; total 0; newest update -;
+2026-12-28T03:21Z	export.arxiv.org API	abs:"clean entries" AND abs:matrix	0	updated>=2026-12-27; total 0; newest update -;
+2026-12-28T03:22Z	export.arxiv.org API	abs:"low-rank" AND abs:"adversarial" AND abs:"majority" AND abs:"recovery" AND abs:"random factors"	0	updated>=2026-12-27; total 0; newest update -;
+2026-12-28T03:22Z	export.arxiv.org API	abs:"matrix completion" AND abs:"smoothed analysis"	0	updated>=2026-12-27; total 2; newest update 2026-08-09;
+2026-12-28T03:22Z	export.arxiv.org API	abs:"translation synchronization" AND abs:outliers AND abs:"rank"	0	updated>=2026-12-27; total 0; newest update -;
+2026-12-28T03:22Z	export.arxiv.org API	all:"random consensus" AND all:"robust PCA"	0	updated>=2026-12-27; total 0; newest update -;
+2026-12-28T03:22Z	export.arxiv.org API	abs:"robust PCA" AND abs:generic AND abs:subspace AND abs:corrupted	0	updated>=2026-12-27; total 3; newest update 2023-03-06;
+2026-12-28T03:22Z	export.arxiv.org API	ti:"robust matrix completion" AND abs:outliers	0	updated>=2026-12-27; total 6; newest update 2026-05-14;
+2026-12-28T03:22Z	export.arxiv.org API	abs:"low-rank" AND abs:"corrupted" AND abs:"identifiability" AND abs:"generic"	0	updated>=2026-12-27; total 8; newest update 2026-12-23;
+2026-12-28T03:19Z	arxiv.org/list	math.ST/new	1	35 entries screened (title+abstract); headings: Showing new listings for Friday, 25 December 2026; New submissions (showing 9 of 9 entries); Cross submissions (showing 9 of 9 entries); Replacement submissions (showing 17 of 17 entries)
+2026-12-28T03:20Z	arxiv.org/list	math.ST/recent	0	114 entries screened (titles); headings: Fri, 25 Dec 2026 (showing 18 of 18 entries ); Thu, 24 Dec 2026 (showing 20 of 20 entries ); Wed, 23 Dec 2026 (showing 18 of 18 entries ); Tue, 22 Dec 2026 (showing 43 of 43 entries ); Mon, 21 Dec 2026 (showing 15 of 15 entries )
+2026-12-28T03:20Z	arxiv.org/list	cs.IT/new	0	50 entries screened (title+abstract); headings: Showing new listings for Friday, 25 December 2026; New submissions (showing 21 of 21 entries); Cross submissions (showing 11 of 11 entries); Replacement submissions (showing 18 of 18 entries)
+2026-12-28T03:20Z	arxiv.org/list	cs.IT/recent	0	189 entries screened (titles); headings: Fri, 25 Dec 2026 (showing 32 of 32 entries ); Thu, 24 Dec 2026 (showing 26 of 26 entries ); Wed, 23 Dec 2026 (showing 27 of 27 entries ); Tue, 22 Dec 2026 (showing 71 of 71 entries ); Mon, 21 Dec 2026 (showing 33 of 33 entries )
+2026-12-28T03:21Z	arxiv.org/list	cs.LG/new	0	365 entries screened (title+abstract); headings: Showing new listings for Friday, 25 December 2026; New submissions (showing 97 of 97 entries); Cross submissions (showing 80 of 80 entries); Replacement submissions (showing 188 of 188 entries)
+2026-12-28T03:21Z	arxiv.org/list	cs.LG/recent	0	1494 entries screened (titles); headings: Fri, 25 Dec 2026 (showing 177 of 177 entries ); Thu, 24 Dec 2026 (showing 242 of 242 entries ); Wed, 23 Dec 2026 (showing 247 of 247 entries ); Tue, 22 Dec 2026 (showing 564 of 564 entries ); Mon, 21 Dec 2026 (showing 264 of 264 entries )
+2026-12-28T03:21Z	arxiv.org/list	stat.ML/new	0	44 entries screened (title+abstract); headings: Showing new listings for Friday, 25 December 2026; New submissions (showing 10 of 10 entries); Cross submissions (showing 11 of 11 entries); Replacement submissions (showing 23 of 23 entries)
+2026-12-28T03:21Z	arxiv.org/list	stat.ML/recent	0	178 entries screened (titles); headings: Fri, 25 Dec 2026 (showing 21 of 21 entries ); Thu, 24 Dec 2026 (showing 32 of 32 entries ); Wed, 23 Dec 2026 (showing 29 of 29 entries ); Tue, 22 Dec 2026 (showing 67 of 67 entries ); Mon, 21 Dec 2026 (showing 29 of 29 entries )
+2026-12-28T03:22Z	arxiv.org/list	math.PR/new	1	57 entries screened (title+abstract); headings: Showing new listings for Friday, 25 December 2026; New submissions (showing 17 of 17 entries); Cross submissions (showing 22 of 22 entries); Replacement submissions (showing 18 of 18 entries)
+2026-12-28T03:22Z	arxiv.org/list	math.PR/recent	0	292 entries screened (titles); headings: Fri, 25 Dec 2026 (showing 39 of 39 entries ); Thu, 24 Dec 2026 (showing 56 of 56 entries ); Wed, 23 Dec 2026 (showing 57 of 57 entries ); Tue, 22 Dec 2026 (showing 94 of 94 entries ); Mon, 21 Dec 2026 (showing 46 of 46 entries )
+2026-12-28T03:19Z	api.openalex.org	title lookup: Compressed sensing and matrix completion with constant proportion of corruptions	1	anchor ids W2962909343
+2026-12-28T03:19Z	api.openalex.org	title lookup: Robust matrix completion	1	anchor ids W152374499
+2026-12-28T03:19Z	api.openalex.org	title lookup: Nearly Optimal Robust Matrix Completion	0	anchor ids
+2026-12-28T03:20Z	api.openalex.org	title lookup: Mixture matrix completion	1	anchor ids W2885936879
+2026-12-28T03:20Z	api.openalex.org	title lookup: Adversarial Crowdsourcing Through Robust Rank-One Matrix Completion	1	anchor ids W3099499970
+2026-12-28T03:20Z	api.openalex.org	cites: CLMW W2145962650, from_publication_date:2026-11-01	73	all returned works screened by title+abstract; 19 on topic
+2026-12-28T03:20Z	api.openalex.org	cites: Chen et al W2158121106|W2963155938, from_publication_date:2026-11-01	0	all returned works screened by title+abstract; 0 on topic
+2026-12-28T03:20Z	api.openalex.org	cites: dOrsi et al W3210857398, from_publication_date:2026-11-01	0	all returned works screened by title+abstract; 0 on topic
+2026-12-28T03:20Z	api.openalex.org	cites: Pimentel-Alarcon Nowak W2625618370, from_publication_date:2026-11-01	0	all returned works screened by title+abstract; 0 on topic
+2026-12-28T03:20Z	api.openalex.org	cites: Li constant corruptions W2962909343, from_publication_date:2026-11-01	0	all returned works screened by title+abstract; 0 on topic
+2026-12-28T03:20Z	api.openalex.org	cites: Klopp et al W152374499, from_publication_date:2026-11-01	2	all returned works screened by title+abstract; 2 on topic
+2026-12-28T03:20Z	api.openalex.org	cites: Mixture matrix completion W2885936879, from_publication_date:2026-11-01	0	all returned works screened by title+abstract; 0 on topic
+2026-12-28T03:20Z	api.openalex.org	cites: Adversarial crowdsourcing W3099499970, from_publication_date:2026-11-01	3	all returned works screened by title+abstract; 0 on topic
+2026-12-28T03:20Z	api.openalex.org	search: robust principal component analysis clean minority (from 2026-12-01)	665	first 15 titles screened
+2026-12-28T03:20Z	api.openalex.org	search: matrix completion majority corrupted entries random low-rank (from 2026-12-01)	67	first 15 titles screened
+2026-12-28T03:20Z	api.openalex.org	search: low-rank recovery gross errors fixed sign random factors (from 2026-12-01)	441	first 15 titles screened
+2026-12-28T03:20Z	api.openalex.org	search: non-Gaussian component analysis robust low-rank matrix (from 2026-12-01)	3757	first 15 titles screened
+2026-12-28T03:20Z	api.openalex.org	search: errors and erasures low-rank matrix threshold (from 2026-12-01)	505	first 15 titles screened
+2026-12-28T03:20Z	api.openalex.org	search: oblivious outliers low-rank matrix recovery (from 2026-12-01)	4	first 15 titles screened
+2026-12-28T03:28Z	api.openalex.org	cites: Cherapanamjeri et al W2467768057, from_publication_date:2026-11-01	0	separate run after the exact-title lookup missed the anchor
+2026-12-28T03:19Z	zenodo.org/api/records	+"matrix completion" +corrupted +"low-rank"	0	created/updated>=2026-12-27; total 1; most recent 15 screened
+2026-12-28T03:20Z	zenodo.org/api/records	"robust matrix completion"	0	created/updated>=2026-12-27; total 0; most recent 15 screened
+2026-12-28T03:20Z	zenodo.org/api/records	"robust principal component analysis" corrupted	4	created/updated>=2026-12-27; total 1940; most recent 15 screened
+2026-12-28T03:20Z	zenodo.org/api/records	"low-rank" "oblivious" outliers	9	created/updated>=2026-12-27; total 5637; most recent 15 screened
+2026-12-28T03:20Z	zenodo.org/api/records	"matrix recovery" "corrupted entries"	0	created/updated>=2026-12-27; total 19; most recent 15 screened
+2026-12-28T03:20Z	zenodo.org/api/records	"non-Gaussian component analysis" matrix	15	created/updated>=2026-12-27; total 80426; most recent 15 screened
+2026-12-28T03:24Z	zenodo.org/api/records	"non-Gaussian component analysis" AND matrix	0	total 0
+2026-12-28T03:24Z	zenodo.org/api/records	title:(+matrix +completion)	0	most recent 15 screened; newest created 2026-12-17
+2026-12-28T03:24Z	zenodo.org/api/records	"low-rank" AND outliers AND matrix	0	total 6; newest created 2026-12-25 (not on topic)
+2026-12-28T03:24Z	zenodo.org/api/records	"robust PCA" AND corrupted	0	total 0
+2026-12-28T03:19Z	hexagonmath.org/rss/all	RSS feed	50	oldest Mon, 28 Dec 2026 02:23:24 GMT; newest Mon, 28 Dec 2026 03:10:03 GMT
+2026-12-28T03:23Z	hexagonmath.org/list	2609?page=1..1	0	38 papers; listing text screened; keyword hits
+2026-12-28T03:23Z	hexagonmath.org/list	2610?page=1..3	1	569 papers; listing text screened; keyword hits
+2026-12-28T03:23Z	hexagonmath.org/list	2611?page=1..7	2	1432 papers; listing text screened; keyword hits
+2026-12-28T03:24Z	hexagonmath.org/list	2612?page=1..40	19	9680 papers; listing text screened; keyword hits
+2026-12-28T03:23Z	gh search repos	matrix completion corrupted majority	0	pushed>=2026-12-27; 0 total returned (limit 30)
+2026-12-28T03:23Z	gh search repos	robust matrix completion oblivious	0	pushed>=2026-12-27; 0 total returned (limit 30)
+2026-12-28T03:23Z	gh search repos	oblivious noise low-rank	0	pushed>=2026-12-27; 0 total returned (limit 30)
+2026-12-28T03:23Z	gh search repos	matrix completion outliers random factors	0	pushed>=2026-12-27; 0 total returned (limit 30)
+2026-12-28T03:23Z	gh search repos	low-rank recovery most entries corrupted	0	pushed>=2026-12-27; 0 total returned (limit 30)
+2026-12-28T03:24Z	gh search repos	list-decodable low-rank	0	pushed>=2026-12-27; 0 total returned (limit 30)
+2026-12-28T03:24Z	gh search repos	non-Gaussian component analysis robust	0	pushed>=2026-12-27; 0 total returned (limit 30)
+2026-12-28T03:24Z	gh search repos	errors and erasures matrix completion	0	pushed>=2026-12-27; 0 total returned (limit 30)
+2026-12-28T03:24Z	gh search repos	modulo low-rank matrix	0	pushed>=2026-12-27; 0 total returned (limit 30)
+2026-12-28T03:24Z	gh search repos	minority clean entries	1	pushed>=2026-12-27; 1 total returned (limit 30)
+2026-12-28T03:24Z	gh search code	matrix completion minority clean entries	20	no date filter in code search; paths screened
+2026-12-28T03:25Z	gh search code	low-rank oblivious outliers matrix completion	20	no date filter in code search; paths screened
+2026-12-28T03:25Z	gh search code	Stein identity spurious direction low-rank recovery	20	no date filter in code search; paths screened
+2026-12-28T03:25Z	gh search code	prescribed signs clean fraction matrix recovery	20	no date filter in code search; paths screened
+2026-12-28T03:25Z	gh search code	matrix completion most entries are corrupted theorem	20	no date filter in code search; paths screened
+2026-12-28T03:26Z	gh search repos	matrix completion	0	pushed>=2026-12-27; 30 total returned (limit 30)
+2026-12-28T03:26Z	gh search repos	robust pca corruption	0	pushed>=2026-12-27; 4 total returned (limit 30)
+2026-12-28T03:26Z	gh search code	matrix completion oblivious outliers	20	no date filter in code search; paths screened
+2026-12-28T03:26Z	gh search repos	r2pca	0	pushed>=2026-12-27; 2 total returned (limit 30)
+2026-12-28T03:26Z	gh search repos	robust matrix completion --created >=2026-12-27	0	added query
+2026-12-28T03:26Z	gh search repos	low-rank corrupted entries --created >=2026-12-27	0	added query
+2026-12-28T03:26Z	gh search repos	robust principal component analysis theorem --created >=2026-12-27	0	added query
+2026-12-28T03:26Z	gh search repos	matrix recovery lean corrupted --created >=2026-12-27	0	added query
+2026-12-28T03:25Z	arxiv.org/abs	2612.38978	1	abstract read (first 900 characters); not on topic
+2026-12-28T03:25Z	arxiv.org/abs	2612.36419	1	abstract read (first 900 characters); not on topic
