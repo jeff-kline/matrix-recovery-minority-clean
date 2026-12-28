@@ -12,3 +12,4 @@ public import MinorityClean.Columns
 public import MinorityClean.Parameters
 public import MinorityClean.Frames
 public import MinorityClean.Residuals
+public import MinorityClean.Tensor

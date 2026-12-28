@@ -21,3 +21,9 @@ import MinorityClean
 #print axioms MinorityClean.witness_leverage
 #print axioms MinorityClean.surplus_column_exists
 #print axioms MinorityClean.surplus_detection_residuals
+#print axioms MinorityClean.word_prod_sum
+#print axioms MinorityClean.word_deriv_sum
+#print axioms MinorityClean.raw_contraction
+#print axioms MinorityClean.norm_sq_sum_le_of_unit_fintype
+#print axioms MinorityClean.colTest_le_raw
+#print axioms MinorityClean.surplus_detection_raw
