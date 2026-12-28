@@ -16,3 +16,5 @@ public import MinorityClean.Stopping
 public import MinorityClean.Residuals
 public import MinorityClean.Tensor
 public import MinorityClean.Scoring
+public import MinorityClean.Boundary
+public import MinorityClean.Converse

@@ -34,3 +34,7 @@ import MinorityClean
 #print axioms MinorityClean.stopping_time
 #print axioms MinorityClean.scoring_count
 #print axioms MinorityClean.score_product
+#print axioms MinorityClean.ambiguity
+#print axioms MinorityClean.flagging
+#print axioms MinorityClean.score_risk
+#print axioms MinorityClean.clip_moment
