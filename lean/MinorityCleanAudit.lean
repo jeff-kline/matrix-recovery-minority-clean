@@ -34,3 +34,6 @@ import MinorityClean
 #print axioms MinorityClean.stopping_time
 #print axioms MinorityClean.colTest_le_raw_of_le
 #print axioms MinorityClean.assembled_surplus
+#print axioms MinorityClean.tail_count
+#print axioms MinorityClean.final_risk
+#print axioms MinorityClean.product_risk
