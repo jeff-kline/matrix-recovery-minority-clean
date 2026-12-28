@@ -5,7 +5,7 @@ public import Mathlib
 
 /-! The Huber correction step (Section 4.2 of the paper). -/
 
-@[expose] public section
+@[expose] public noncomputable section
 
 namespace MinorityClean
 
