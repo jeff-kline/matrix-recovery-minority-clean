@@ -24,3 +24,5 @@ public import MinorityClean.Ambient
 public import MinorityClean.Graph
 public import MinorityClean.Tangent
 public import MinorityClean.Clip
+public import MinorityClean.Leakage
+public import MinorityClean.Prior

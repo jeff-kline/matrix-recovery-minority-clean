@@ -56,3 +56,9 @@ import MinorityClean
 #print axioms MinorityClean.tangent_transfer
 #print axioms MinorityClean.clip_breakpoints
 #print axioms MinorityClean.clip_projection
+#print axioms MinorityClean.leak_rank
+#print axioms MinorityClean.project_loss
+#print axioms MinorityClean.corrected_residual
+#print axioms MinorityClean.initialization
+#print axioms MinorityClean.prior
+#print axioms MinorityClean.score_slice
