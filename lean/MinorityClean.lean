@@ -15,3 +15,4 @@ public import MinorityClean.Huber
 public import MinorityClean.Stopping
 public import MinorityClean.Residuals
 public import MinorityClean.Tensor
+public import MinorityClean.Scoring

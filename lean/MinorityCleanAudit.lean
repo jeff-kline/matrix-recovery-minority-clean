@@ -32,3 +32,5 @@ import MinorityClean
 #print axioms MinorityClean.surplus_detection_raw
 #print axioms MinorityClean.det_le_pow_of_eigenvalues_le
 #print axioms MinorityClean.stopping_time
+#print axioms MinorityClean.scoring_count
+#print axioms MinorityClean.score_product
