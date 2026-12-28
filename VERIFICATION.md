@@ -14,4 +14,4 @@ The exact-recovery parts of Theorems 3 and 5 use Theorem 1 of [Chen, Incoherence
 
 `make paper` replaces `paper/main.pdf` with a rebuilt copy. It needs `pdflatex`, `glyphtounicode.tex` and the packages `amsmath`, `amssymb`, `amsthm`, `amsfonts`, `booktabs`, `microtype`, `fancyhdr`, `geometry`, `xcolor` and `hyperref`. It runs three passes and fails if the last log reports an undefined reference, an overfull box or a request to run LaTeX again. The recorded compiler is pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2021/MacPorts 2021.58693_2). With it, repeated builds give identical files. Other TeX versions can give a PDF with another hash.
 
-SHA-256 of `paper/main.pdf`: `f5f62ebbcda88c738a78e1a0044f7e3e1b9811c533d7b1ec704a47dc66624719`
+SHA-256 of `paper/main.pdf`: `6ea0961579036df0b82aea7767590aa177280c0f5fec7be268702c8e605be57d`

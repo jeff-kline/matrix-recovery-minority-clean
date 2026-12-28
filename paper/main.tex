@@ -39,7 +39,7 @@
 \vspace{6pt}
 
 \begin{abstract}
-A random low-rank matrix can be recovered in polynomial time even when all but a small fixed fraction of its entries are wrong, the wrong positions are unknown, and the errors are systematic: arbitrary numbers, possibly all of one sign, fixed independently of the matrix. Any fixed clean fraction $p>0$ suffices, and the recovery tolerates small adversarial noise of size $\eps$. For errors of prescribed sign, the reduction of Cand\`es, Li, Ma and Wright, and for sampled entries Chen, Jalali, Sanghavi and Caramanis, needs a clean majority, and for a fixed matrix and an unknown error law, recovery with $p\le1/2$ is impossible in general. The randomness that recovery needs can come from the matrix instead of the error signs.
+A random low-rank matrix can be recovered in polynomial time even when all but a fixed fraction $p>0$ of its entries are wrong, the wrong positions are unknown, and the errors are systematic: arbitrary numbers, possibly all of one sign, fixed independently of the matrix. Recovery also tolerates small adversarial noise of size $\eps$. For errors of prescribed sign, the reduction of Cand\`es, Li, Ma and Wright, extended to sampled entries by Chen, Jalali, Sanghavi and Caramanis, needs a clean majority. For a fixed matrix and an unknown error law, recovery with $p\le1/2$ is impossible in general. The randomness that recovery needs can come from the matrix instead of the error signs.
 
 At fixed rank, let the factors of an $N\times N$ matrix be independent with bounded densities on the unit ball, and let each entry read be clean independently with probability $p$. From $(1+\delta)N\log N/p$ readings sampled independently at random, a polynomial-time algorithm achieves root-mean-square error $O(\eps)$. From $(1-\delta)N\log N/p$ such readings, no method can guarantee this, even if the clean positions are disclosed. To first order, hidden errors thus cost no more readings than erasures.
 
@@ -51,7 +51,9 @@ When the rank $r$ grows with $N$, let $M=XY^\T/\sqrt r$ with independent standar
 A low-rank matrix is read entry by entry, and most readings are wrong.
 Each wrong reading is off by a gross error, and nothing marks which
 readings are clean. How many readings are needed to recover the matrix,
-and how accurately?
+and how accurately? In the experiments of \cite[Section~4.2]{clmw},
+Cand\`es, Li, Ma and Wright ask how much is gained by knowing the
+locations of the corrupted entries.
 
 Robust principal component analysis answers this when the errors are
 random enough. Ganesh et al.\ \cite{ganesh} and Chen, Jalali, Sanghavi
@@ -73,7 +75,12 @@ have the same sign, and a positive fraction $p$ of the readings, possibly
 far below one half, is exactly clean. Every reading also carries a
 perturbation of size at most $\eps$ that may depend on everything,
 including the matrix and the errors. We ask for an error proportional to
-$\eps$, or for consistency as $\eps\to0$.
+$\eps$, or for consistency as $\eps\to0$. Random factors are the
+standard test case in this field: Cand\`es and Recht
+\cite[Section~7]{cr}, apart from their positive semidefinite examples,
+and Cand\`es, Li, Ma and Wright \cite[Section~4.2]{clmw} generate their
+test matrices as products of independent Gaussian factors, which is our
+growing-rank model up to scaling.
 
 The main finding is that randomness in the matrix can replace randomness
 in the errors. Errors of one sign are harder than errors of random sign
@@ -106,7 +113,8 @@ polynomial in $N$ a randomized version runs in $N\,\mathrm{polylog}(N)$
 operations; below them no estimator can
 guarantee such accuracy even when the clean positions are disclosed. To
 first order, therefore, hidden errors cost no more readings than
-erasures. Theorem~\ref{fixed} replaces random sampling by deterministic
+erasures: in this model, knowing the locations of the corrupted entries
+saves, to first order, no readings. Theorem~\ref{fixed} replaces random sampling by deterministic
 degree and spectral conditions on the observed and clean graphs, and
 Corollary~\ref{flag} flags no clean reading and every reading whose gross
 error exceeds $2(1+B_N)\eps$, where $B_N=\exp(C\log N/\log\log N)$.
@@ -123,7 +131,7 @@ reduction and rearrangement. Its converse
 uses whole columns of corrupted readings, which the row quota permits;
 it does not apply when clean entries are also required in every column.
 
-Theorem~\ref{stable} upgrades consistency to linear stability when all
+Theorem~\ref{stable} gives linear stability, not only consistency, when all
 entries are read and the clean positions are spread over rows and
 columns, for instance a Bernoulli mask of fixed density. For bounded
 errors and noise $\eps\le r^{-C}$, a polynomial-time algorithm achieves
@@ -131,19 +139,19 @@ root-mean-square error $O(\eps)$ for $\log^4N\le r\le N^c$, where $c$
 and $C$ depend on $p$. At zero noise it reaches any prescribed accuracy.
 
 \paragraph{Structured errors.}
-Two further results need no clean quota, or a different one.
-Theorem~\ref{discrete} decodes every observed error exactly when the errors take
+Two further results use structure in the errors and need no clean
+quota, or a different one. Theorem~\ref{discrete} decodes every observed error exactly when the errors take
 values in a known finite set or in a known finite union of translates
 of a lattice, with no clean entries at all, provided
 $r^2\log^2N=o(\min(D,D^3/N))$ and the noise is at most a small
 constant, depending on the set, times $1/r$. Theorem~\ref{modes} treats
-errors given by a fixed matrix of rank $o(\sqrt r)$ whose entries have
-absolute values in $[a,L]$ with $a>0$ and whose smallest nonzero
-singular value is large, on a Bernoulli bad mask with all entries read,
-for $r=o(\sqrt{N/\log N})$ and noise $\eps\le c/r$ with $c$ small; two
-singular value truncations then locate the bad entries exactly, and the
-matrix is recovered with
-root-mean-square error $O(\eps)$, exactly at zero noise.
+errors given by a fixed matrix of rank $o(\sqrt r)$ on a Bernoulli bad
+mask, with all entries read. The entries of that matrix have absolute
+values in $[a,L]$ with $a>0$, its smallest nonzero singular value is
+large, $r=o(\sqrt{N/\log N})$, and the noise satisfies $\eps\le c/r$
+with $c$ small. Two singular value truncations then locate the bad
+entries exactly, and the matrix is recovered with root-mean-square error
+$O(\eps)$, exactly at zero noise.
 
 \subsection{\texorpdfstring{The idea behind Theorem~\ref{stable}}{The idea behind Theorem 4}}
 
@@ -154,7 +162,7 @@ column space of the matrix together with extra directions created by
 the errors. For a candidate subspace $W$ that nearly contains the column
 space, the residual of each reading after
 projecting its column onto $W$ is a known function of the data. If $W$ contains a
-spurious direction $v$, the row's errors are, to high accuracy, a linear
+spurious direction $v$, a row's errors are, to high accuracy, a linear
 combination of that residual and the coordinate of the data along $v$.
 The test is Gaussian integration by parts, weighted by phases of the
 residual: genuine directions pass it, and if such a subspace with a
@@ -171,29 +179,18 @@ entries.
 
 \subsection{Scope}
 
-Random factors are the standard test case in this field: Cand\`es and
-Recht \cite[Section~7]{cr}, apart from their positive semidefinite
-examples, and Cand\`es, Li, Ma and Wright \cite[Section~4.2]{clmw}
-generate their test matrices as products of
-independent Gaussian factors, which is our growing-rank model up to
-scaling. Cand\`es, Li, Ma and Wright also ask there how much is gained
-by knowing the locations of the corrupted entries. In our fixed-rank
-model Theorem~\ref{main} answers this for the number of readings: to
-first order, nothing. The growing-rank proofs use Gaussian integration
-by parts or Gaussian invariance, and we do not know whether they extend to other factor laws.
-At fixed rank, Theorem~\ref{main} needs only independent factors in the
-unit ball with densities bounded by a common constant, for instance
-bounded fixed factors perturbed independently in balls of fixed radius,
-after rescaling. Some randomness in the
-matrix is needed: for a fixed matrix and an unknown error law,
-Section~\ref{boundaries} shows that a clean minority does not suffice in
-general, and, for $p\le1/2$, randomness in the factors on one side only
-does not suffice either.
-
 All results concern random factors and errors fixed independently of
-them. The growing-rank results assume Gaussian factors. The linear
-stability of Theorem~\ref{stable} requires all entries to be read,
-bounded errors and polynomially small noise, and its rank exponent
+them. The growing-rank results assume Gaussian factors, and their proofs
+use Gaussian integration by parts or Gaussian invariance; we do not know
+whether these proofs extend to other factor laws. At fixed rank,
+Theorem~\ref{main} needs only independent factors in the unit ball with
+densities bounded by a common constant, for instance bounded fixed
+factors perturbed independently in balls of fixed radius, after
+rescaling. Some randomness in the matrix is needed: besides the
+fixed-matrix example above, Section~\ref{boundaries} shows that for
+$p\le1/2$ randomness in the factors on one side only does not suffice.
+The linear stability of Theorem~\ref{stable} requires all entries to be
+read, bounded errors and polynomially small noise, and its rank exponent
 depends on $p$; Appendix~\ref{sampled}
 sketches an extension to sampled entries, which we have not checked and
 which no theorem in this paper uses. Section~\ref{boundaries} collects
