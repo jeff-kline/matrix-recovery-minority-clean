@@ -142,7 +142,7 @@ theorem det_le_pow_of_eigenvalues_le {s : ℕ} (G : Matrix (Fin s) (Fin s) ℝ)
   have h : G.det = ∏ i, hG.isHermitian.eigenvalues i := by
     simpa using hG.isHermitian.det_eq_prod_eigenvalues
   rw [h]
-  refine (prod_le_prod (fun i _ => hG.eigenvalues_nonneg i) (fun i _ => hU i)).trans ?_
+  refine (prod_le_prod₀ (fun i _ => hG.eigenvalues_nonneg i) (fun i _ => hU i)).trans ?_
   rw [prod_const, card_univ, Fintype.card_fin]
 
 theorem stopping_time {s t : ℕ} (T : ℕ) (a U : ℝ) (ha : 0 ≤ a)
