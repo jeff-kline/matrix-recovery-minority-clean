@@ -11,3 +11,5 @@ public import MinorityClean.Theorems
 public import MinorityClean.Columns
 public import MinorityClean.Parameters
 public import MinorityClean.Frames
+public import MinorityClean.Huber
+public import MinorityClean.Stopping

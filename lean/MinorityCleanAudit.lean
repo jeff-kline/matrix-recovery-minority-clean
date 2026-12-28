@@ -19,3 +19,6 @@ import MinorityClean
 #print axioms MinorityClean.bessel
 #print axioms MinorityClean.surplus_witness_mass
 #print axioms MinorityClean.witness_leverage
+#print axioms MinorityClean.huber_step
+#print axioms MinorityClean.det_update
+#print axioms MinorityClean.det_growth
