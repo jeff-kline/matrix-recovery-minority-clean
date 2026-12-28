@@ -1,2 +1,10 @@
 -- SPDX-License-Identifier: GPL-3.0-only
-import MinorityClean.Basic
+module
+
+public import MinorityClean.Defs
+public import MinorityClean.Recursion
+public import MinorityClean.Amplify
+public import MinorityClean.Fourier
+public import MinorityClean.Remainder
+public import MinorityClean.Scalar
+public import MinorityClean.Theorems
