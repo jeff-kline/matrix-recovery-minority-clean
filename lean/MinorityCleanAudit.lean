@@ -68,3 +68,5 @@ import MinorityClean
 #print axioms MinorityClean.frequency
 #print axioms MinorityClean.difference_law
 #print axioms MinorityClean.selection
+#print axioms MinorityClean.regression_transfer
+#print axioms MinorityClean.matrix_risk

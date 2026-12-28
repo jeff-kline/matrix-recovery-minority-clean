@@ -29,3 +29,4 @@ public import MinorityClean.Prior
 public import MinorityClean.Stop
 public import MinorityClean.Regression
 public import MinorityClean.Phases
+public import MinorityClean.MatrixRisk
